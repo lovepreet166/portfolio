@@ -137,11 +137,16 @@
       <article class="proj" style="--tint:#4f46e5; --tint-soft:#ebeafd">
         <div class="proj-head reveal">
           <p class="proj-co">Darwix AI <span>Product Management Intern · 2026</span></p>
-          <h3>A copilot for every loan call.</h3>
-          <p class="proj-lede">Contact-center agents had no live guidance, so the answer depended on who picked up. I owned the PRD for real-time agent assist: it listens to the call and suggests the next reply.</p>
+          <h3>Voice AI for calls that matter.</h3>
+          <p class="proj-lede">I worked on two voice products for contact centers: real-time agent assist that suggests the next reply on BFSI loan calls, and a voice bot for ANAROCK, a real-estate client, that qualifies property leads over the phone and books site visits.</p>
         </div>
-        <p class="try reveal"><span class="try-dot"></span>Try it: use or dismiss each suggestion and watch adoption update.</p>
-        <div class="stage reveal">
+        <div class="tabs reveal" role="tablist" id="dx-tabs">
+          <button role="tab" aria-selected="true" data-pane="dx-assist"><b>Agent assist</b><span>BFSI loan calls</span></button>
+          <button role="tab" aria-selected="false" data-pane="dx-voice"><b>Voice bot</b><span>ANAROCK · Real estate</span></button>
+        </div>
+        <div class="pane" id="dx-assist">
+        <p class="try"><span class="try-dot"></span>Try it: use or dismiss each suggestion and watch adoption update.</p>
+        <div class="stage">
           <div class="demo assist" id="assist">
             <div class="d-bar">
               <span class="d-title"><span class="rec"></span><b>Live call</b> Personal loan · Inbound</span>
@@ -161,6 +166,39 @@
               <div><span class="mono">Escalations</span><b id="k-esc">0</b></div>
             </div>
           </div>
+        </div>
+        </div>
+        <div class="pane" id="dx-voice" hidden>
+        <p class="try"><span class="try-dot"></span>Try it: you're the lead. Pick your replies and watch the CRM fill itself. Turn on sound to hear the bot.</p>
+        <div class="stage">
+          <div class="demo voice" id="voice">
+            <div class="d-bar">
+              <span class="d-title"><span class="rec"></span><b>Outbound call</b> ANAROCK · New enquiry</span>
+              <span class="vb-bar-r">
+                <button class="vb-sound" id="vb-sound" aria-pressed="false">Sound off</button>
+                <span class="d-meta mono" id="vb-clock">00:00</span>
+              </span>
+            </div>
+            <div class="vb-body">
+              <div class="vb-call">
+                <div class="vb-log" id="vb-log"></div>
+                <div class="vb-wave" id="vb-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="vb-choices" id="vb-choices"></div>
+              </div>
+              <div class="vb-crm">
+                <p class="d-label">Lead profile · syncs to CRM</p>
+                <dl class="vb-fields" id="vb-fields">
+                  <div data-f="time"><dt>Good time?</dt><dd>–</dd></div>
+                  <div data-f="budget"><dt>Budget</dt><dd>–</dd></div>
+                  <div data-f="config"><dt>Configuration</dt><dd>–</dd></div>
+                  <div data-f="timeline"><dt>Move-in</dt><dd>–</dd></div>
+                  <div data-f="next"><dt>Next action</dt><dd>–</dd></div>
+                </dl>
+                <div class="vb-score" id="vb-score"><span>Lead score</span><b>–</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
         </div>
         <div class="proj-foot reveal">
           <dl class="nums">

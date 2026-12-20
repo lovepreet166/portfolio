@@ -213,6 +213,145 @@ function onFirstView(el, cb, threshold = 0.35) {
 })();
 
 /* =========================================================
+   Darwix tabs + ANAROCK voice bot
+   ========================================================= */
+const voiceBot = (() => {
+  const root = $("#voice");
+  if (!root) return null;
+  const log = $("#vb-log"), choices = $("#vb-choices"), wave = $("#vb-wave"), clock = $("#vb-clock");
+  const soundBtn = $("#vb-sound"), scoreEl = $("#vb-score");
+  const canSpeak = "speechSynthesis" in window;
+  let sound = false, runId = 0, timer = null, secs = 0, st = {};
+
+  const N = {
+    start: { say: "Hi, this is Aria, ANAROCK's assistant. You enquired about 2 and 3 BHK homes in Gurugram yesterday. Is now a good time for two minutes?",
+      opts: [["Yes, go ahead", () => { set("time", "Yes"); return "budget"; }], ["I'm busy, call me later", () => { set("time", "Busy right now"); return "later"; }, 1]] },
+    later: { say: "No problem at all. Would 6 PM today work for a quick call?",
+      opts: [["6 PM works", () => { st.end = "callback"; set("next", "Callback today, 6 PM"); return "bye_cb"; }], ["Tomorrow morning is better", () => { st.end = "callback"; set("next", "Callback tomorrow, 10 AM"); return "bye_cb"; }]] },
+    bye_cb: { say: "Noted. I'll call you then. Have a good day!", end: true },
+    budget: { say: "Great. What budget are you looking at?",
+      opts: [["Around ₹1.2 crore", () => { st.budget = "hi"; set("budget", "₹1 – 1.5 Cr"); return "config"; }],
+             ["Under ₹80 lakh", () => { st.budget = "lo"; set("budget", "Under ₹80 L"); return "config"; }],
+             ["Not sure yet", () => { st.budget = "unk"; set("budget", "Not shared yet"); return "config"; }]] },
+    config: { say: "And are you looking for a 2 BHK or a 3 BHK?",
+      opts: [["3 BHK", () => { st.config = 3; set("config", "3 BHK"); return "timeline"; }], ["2 BHK", () => { st.config = 2; set("config", "2 BHK"); return "timeline"; }],
+             ["Can I talk to a person?", () => { st.end = "handoff"; set("next", "Warm transfer to advisor"); return "handoff"; }, 1]] },
+    handoff: { say: "Of course. I'm connecting you to a property advisor now, and they'll see everything you've told me so far.", end: true, sys: "Transferred to advisor with the lead profile" },
+    timeline: { say: "When are you planning to move in?",
+      opts: [["Within 6 months", () => { st.soon = true; set("timeline", "Within 6 months"); return "offer"; }], ["Just exploring for now", () => { st.soon = false; set("timeline", "Exploring, no date"); return "offer"; }]] },
+    offer: { say: () => st.budget === "lo" && st.config === 3
+        ? "3 BHKs under 80 lakh are limited in Gurugram, but two projects on Dwarka Expressway come close. Would you like to see them this weekend?"
+        : "There are three projects on Golf Course Extension Road that match what you want. Shall I book a site visit this weekend?",
+      opts: [["Saturday morning works", () => { st.end = "visit"; set("next", "Site visit, Sat 11 AM"); return "bye_visit"; }],
+             ["Send details on WhatsApp first", () => { st.end = "whatsapp"; set("next", "WhatsApp brochures, follow up in 2 days"); return "bye_wa"; }]] },
+    bye_visit: { say: "Done. Saturday at 11 AM is booked, and an advisor will call you on Friday to confirm.", end: true },
+    bye_wa: { say: "Sure, I'm sending the brochures on WhatsApp now and I'll check back in two days.", end: true }
+  };
+
+  function set(f, v) {
+    const dd = $(`[data-f="${f}"] dd`, root);
+    dd.textContent = v; dd.classList.remove("flash", "none"); void dd.offsetWidth; dd.classList.add("flash");
+  }
+  function add(cls, who, text) {
+    log.insertAdjacentHTML("beforeend", `<div class="vb-msg ${cls}">${who ? `<span>${who}</span>` : ""}<p>${esc(text)}</p></div>`);
+    log.scrollTop = log.scrollHeight;
+  }
+  function speak(text, id) {
+    return new Promise(res => {
+      wave.classList.add("on");
+      const done = () => { if (id === runId) wave.classList.remove("on"); res(); };
+      if (sound && canSpeak) {
+        const u = new SpeechSynthesisUtterance(text);
+        const v = speechSynthesis.getVoices().find(v => /en-IN/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang));
+        if (v) u.voice = v;
+        u.rate = 1.05;
+        u.onend = done; u.onerror = done;
+        speechSynthesis.speak(u);
+      } else {
+        setTimeout(done, reduced ? 0 : Math.min(2600, Math.max(900, text.length * 22)));
+      }
+    });
+  }
+  function score() {
+    let s = "warm", label = "Warm";
+    if (st.end === "visit" && st.soon && st.budget !== "unk") { s = "hot"; label = "Hot"; }
+    else if (st.end === "whatsapp" && st.soon === false) { s = "cold"; label = "Cold, nurture"; }
+    else if (st.end === "callback") label = "Not qualified yet";
+    else if (st.end === "handoff") label = "Warm, with advisor";
+    scoreEl.className = `vb-score ${s}`;
+    $("b", scoreEl).textContent = label;
+    return label;
+  }
+  function endCard() {
+    const label = score();
+    const msg = {
+      visit: [`Lead scored ${label}. Site visit booked.`, "The advisor gets this profile before the visit, so nobody asks the buyer the same questions twice."],
+      whatsapp: [`Lead scored ${label}.`, "Not every lead is ready. The bot sends details and schedules a follow-up instead of pushing for a visit."],
+      callback: ["Callback scheduled.", "A busy lead isn't a lost lead. The bot respects the no and comes back at the time the buyer chose."],
+      handoff: ["Handed to a human.", "The bot never traps a caller. The advisor sees the profile, so the buyer doesn't repeat themselves."]
+    }[st.end];
+    choices.innerHTML = `<div class="vb-end"><b>${msg[0]}</b>${msg[1]}<br><button class="d-btn ghost" data-replay>Replay call</button></div>`;
+    $("[data-replay]", choices).onclick = run;
+  }
+  async function go(key, id) {
+    const n = N[key];
+    const text = typeof n.say === "function" ? n.say() : n.say;
+    choices.innerHTML = "";
+    add("bot", "Aria · voice bot", text);
+    await speak(text, id);
+    if (id !== runId) return;
+    if (n.sys) add("sys", "", n.sys);
+    if (n.end) { clearInterval(timer); endCard(); return; }
+    choices.innerHTML = '<span class="lbl">Reply as the lead</span>' + n.opts.map((o, i) => `<button class="vb-choice${o[2] ? " alt" : ""}" data-i="${i}" style="animation-delay:${i * 60}ms">${esc(o[0])}</button>`).join("");
+    $$(".vb-choice", choices).forEach(b => b.onclick = () => {
+      if (id !== runId) return;
+      const o = n.opts[+b.dataset.i];
+      add("lead", "You · lead", o[0]);
+      const next = o[1]();
+      choices.innerHTML = "";
+      setTimeout(() => go(next, id), reduced ? 0 : 450);
+    });
+  }
+  function run() {
+    const id = ++runId;
+    if (canSpeak) speechSynthesis.cancel();
+    st = {}; log.innerHTML = ""; secs = 0; clock.textContent = "00:00";
+    $$("#vb-fields dd").forEach(dd => { dd.textContent = "–"; dd.classList.add("none"); });
+    scoreEl.className = "vb-score"; $("b", scoreEl).textContent = "–";
+    clearInterval(timer);
+    timer = setInterval(() => { secs++; clock.textContent = `${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`; }, 1000);
+    add("sys", "", "Calling lead from the Gurugram campaign…");
+    setTimeout(() => go("start", id), reduced ? 0 : 900);
+  }
+  function stop() { runId++; clearInterval(timer); wave.classList.remove("on"); if (canSpeak) speechSynthesis.cancel(); }
+  if (!canSpeak) soundBtn.hidden = true;
+  soundBtn.addEventListener("click", () => {
+    sound = !sound;
+    soundBtn.setAttribute("aria-pressed", sound);
+    soundBtn.textContent = sound ? "Sound on" : "Sound off";
+    if (!sound && canSpeak) speechSynthesis.cancel();
+  });
+  let started = false;
+  return { show() { if (!started) { started = true; run(); } }, stop() { started = false; stop(); } };
+})();
+
+(() => {
+  const tabs = $("#dx-tabs");
+  if (!tabs) return;
+  tabs.addEventListener("click", e => {
+    const b = e.target.closest("[data-pane]");
+    if (!b || b.getAttribute("aria-selected") === "true") return;
+    $$("[data-pane]", tabs).forEach(t => {
+      const on = t === b;
+      t.setAttribute("aria-selected", on);
+      $("#" + t.dataset.pane).hidden = !on;
+    });
+    if (b.dataset.pane === "dx-voice") voiceBot && voiceBot.show();
+    else voiceBot && voiceBot.stop();
+  });
+})();
+
+/* =========================================================
    UNIVO: career advisor trace
    ========================================================= */
 (() => {
@@ -399,7 +538,7 @@ $$(".acc-item").forEach(item => {
       lesson: "Most screen problems are really data problems. Fix the rule upstream and the screen fixes itself." },
     { name: "Darwix AI", when: "Early 2026", icon: '<img src="img/darwix-mark.svg" alt="">', color: "#565add",
       role: "Product Management Intern · Feb to May 2026", org: "Darwix AI",
-      did: ["PRD and KPIs for voice automation across leads, callbacks and loan inquiries", "Real-time agent assist shipped to 50+ agents", "Six GenAI KPIs: latency, intent accuracy, adoption, resolution, escalation, usage"],
+      did: ["PRD and KPIs for voice automation across leads, callbacks and loan inquiries", "Real-time agent assist shipped to 50+ agents", "A voice bot for ANAROCK, a real-estate client"],
       lesson: "Accuracy isn't adoption. A suggestion nobody uses is worth nothing, so I measure both." },
     { name: "UNIVO", when: "Mid 2026", icon: '<img src="img/univo.png" alt="" style="max-width:42px">', color: "#e8742c",
       role: "Product Management Intern · Jul to Oct 2026", org: "UNIVO Education",
