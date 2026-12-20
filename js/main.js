@@ -551,15 +551,14 @@ $$(".acc-item").forEach(item => {
   track.innerHTML = '<span class="fill"></span>' + STOPS.map((s, i) =>
     `<button class="stop" role="tab" aria-selected="false" data-i="${i}"><span class="stop-dot">${s.icon}</span><span class="stop-name">${s.name}</span><span class="stop-when">${s.when}</span></button>`).join("");
   const stops = $$(".stop", track), fill = $(".fill", track);
-  let cur = -1;
+  let cur = -1, swapT = 0;
   function show(i) {
     if (i === cur || i < 0 || i >= STOPS.length) return;
     cur = i;
     const s = STOPS[i];
     stops.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.classList.toggle("past", j < i); });
     fill.style.width = `${(i / (STOPS.length - 1)) * 80}%`;
-    panel.style.setProperty("--pp", s.color);
-    panel.innerHTML = `
+    const html = `
       <div class="pp-left">
         <p class="pp-role">${s.role}</p>
         <p class="pp-org">${s.org}</p>
@@ -573,10 +572,18 @@ $$(".acc-item").forEach(item => {
           <button data-step="1" aria-label="Next stop" ${i === STOPS.length - 1 ? "disabled" : ""}>→</button>
         </div>
       </div>`;
-    panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+    // Smooth crossfade: fade the old story out, swap, fade the new one in.
+    clearTimeout(swapT);
+    const swap = () => {
+      panel.style.setProperty("--pp", s.color);
+      panel.innerHTML = html;
+      panel.classList.remove("out", "swap"); void panel.offsetWidth; panel.classList.add("swap");
+    };
+    if (!panel.innerHTML.trim() || reduced) swap();
+    else { panel.classList.add("out"); swapT = setTimeout(swap, 320); }
   }
-  // Auto-advance every 5 s while the journey is on screen; any manual step restarts the timer.
-  const STEP = 5000; let t0 = performance.now(), visible = false, elapsed = 0;
+  // Auto-advance every 8 s while the journey is on screen; any manual step restarts the timer.
+  const STEP = 8000; let t0 = performance.now(), visible = false, elapsed = 0;
   function tick(now) {
     requestAnimationFrame(tick);
     if (!visible || document.hidden) { t0 = now - elapsed; return; }

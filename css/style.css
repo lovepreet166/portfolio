@@ -43,7 +43,7 @@ kbd, .mono { font-family: var(--mono); letter-spacing: 0; }
 .nav-in { max-width: var(--w); height: 100%; margin: 0 auto; padding: 0 22px; display: flex; align-items: center; gap: 28px; }
 .nav-name { font-size: 15px; font-weight: 600; color: var(--d-ink); letter-spacing: -0.02em; }
 .nav-links { display: flex; gap: 26px; margin-left: auto; }
-.nav-links a { font-size: 12.5px; color: rgba(245, 245, 247, 0.8); transition: color 0.2s; }
+.nav-links a { font-size: 12.5px; color: rgba(245, 245, 247, 0.8); transition: color 0.5s ease; }
 .nav-links a:hover { color: #fff; }
 .nav-cta { font-size: 12.5px; padding: 5px 12px; border-radius: 999px; background: var(--d-ink); color: var(--black); font-weight: 500; }
 .nav.on-light .nav-name { color: var(--ink); }
@@ -106,9 +106,9 @@ kbd, .mono { font-family: var(--mono); letter-spacing: 0; }
 .path-head p { max-width: 380px; font-size: 19px; color: var(--muted); }
 .path-track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 56px; }
 .path-track::before { content: ""; position: absolute; left: 10%; right: 10%; top: 27px; height: 2px; background: var(--line-2); }
-.path-track .fill { position: absolute; left: 10%; top: 27px; height: 2px; width: 0; background: var(--ink); transition: width 0.6s var(--ease); }
+.path-track .fill { position: absolute; left: 10%; top: 27px; height: 2px; width: 0; background: var(--ink); transition: width 0.9s var(--ease); }
 .stop { position: relative; display: grid; justify-items: center; gap: 12px; padding: 0 6px 6px; text-align: center; }
-.stop-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--line-2); transition: box-shadow 0.3s, transform 0.4s var(--ease), background 0.3s; overflow: hidden; }
+.stop-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--line-2); transition: box-shadow 0.5s ease, transform 0.6s var(--ease), background 0.3s; }
 .stop-dot img { max-width: 36px; max-height: 22px; }
 .stop-dot b { font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
 .stop:hover .stop-dot { transform: scale(1.06); }
@@ -132,8 +132,14 @@ kbd, .mono { font-family: var(--mono); letter-spacing: 0; }
 .pp-nav button { width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--d-line); color: #fff; font-size: 18px; transition: background 0.2s; }
 .pp-nav button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
 .pp-nav button:disabled { opacity: 0.3; cursor: default; }
-.path-panel.swap .pp-left > *, .path-panel.swap .pp-lesson { animation: cardIn 0.5s var(--ease) both; }
-.path-panel.swap .pp-lesson { animation-delay: 0.08s; }
+.path-panel .pp-left > *, .path-panel .pp-right > * { transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease; }
+.path-panel.out .pp-left > *, .path-panel.out .pp-right > * { opacity: 0; transform: translateY(-8px); filter: blur(4px); }
+.path-panel.swap .pp-left > *, .path-panel.swap .pp-right > * { animation: ppIn 0.7s var(--ease) both; }
+.path-panel.swap .pp-left > :nth-child(2) { animation-delay: 0.05s; }
+.path-panel.swap .pp-left > :nth-child(3), .path-panel.swap .pp-right > :nth-child(2) { animation-delay: 0.1s; }
+.path-panel.swap .pp-right > :nth-child(3) { animation-delay: 0.16s; }
+.pp-right::after { transition: background 0.8s ease; }
+@keyframes ppIn { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } }
 .stop .stop-dot { position: relative; }
 .stop[aria-selected="true"] .stop-dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(var(--ink) calc(var(--p, 0) * 1turn), transparent 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); opacity: 0.35; pointer-events: none; }
 .path .kit { margin-top: 72px; }
