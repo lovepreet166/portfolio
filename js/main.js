@@ -383,32 +383,82 @@ $$(".acc-item").forEach(item => {
 });
 
 /* =========================================================
-   Scroll effects: hero fade, word scrub, nav colour, reveals
+   Journey stepper
    ========================================================= */
 (() => {
-  const nav = $("#nav"), heroIn = $("#hero-in"), scrub = $("#scrub");
+  const track = $("#path-track"), panel = $("#path-panel");
+  if (!track) return;
+  const STOPS = [
+    { name: "IIIT Una", when: "2022", icon: "<b>IIIT</b>", color: "#2f6fde",
+      role: "B.Tech, Computer Science · 2022 to 2026", org: "IIIT Una",
+      did: ["Data structures, operating systems, databases and networks", "Full-stack projects in React, Node.js and MongoDB", "Product Management Fundamentals certification, Dezkr"],
+      lesson: "Knowing how systems are built means I can write specs engineers don't have to guess at." },
+    { name: "Hero FinCorp", when: "2025", icon: '<img src="img/hero-mark.png" alt="">', color: "#2fbf3a",
+      role: "Business Technology Solutions Associate Intern · May to Aug 2025", org: "Hero FinCorp",
+      did: ["Requirements for dealer portfolio and loan disbursal visibility", "Intents, triggers and fallbacks for the H.Ai chatbot", "Business rules turned into validation logic for dealer codes"],
+      lesson: "Most screen problems are really data problems. Fix the rule upstream and the screen fixes itself." },
+    { name: "Darwix AI", when: "Early 2026", icon: '<img src="img/darwix-mark.svg" alt="">', color: "#565add",
+      role: "Product Management Intern · Feb to May 2026", org: "Darwix AI",
+      did: ["PRD and KPIs for voice automation across leads, callbacks and loan inquiries", "Real-time agent assist shipped to 50+ agents", "Six GenAI KPIs: latency, intent accuracy, adoption, resolution, escalation, usage"],
+      lesson: "Accuracy isn't adoption. A suggestion nobody uses is worth nothing, so I measure both." },
+    { name: "UNIVO", when: "Mid 2026", icon: '<img src="img/univo.png" alt="" style="max-width:42px">', color: "#e8742c",
+      role: "Product Management Intern · Jul 2026 to now", org: "UNIVO Education",
+      did: ["AI career advisor built on rules, a career taxonomy and RAG with guardrails", "BSIL admission journey revamped across 7+ systems", "Page-level funnel analysis across 5+ programs"],
+      lesson: "Ground the AI before you scale it. Rules and real data first, prompts last." },
+    { name: "Tally", when: "Nov 2026", icon: "<b>Tally</b>", color: "#0f7b6c",
+      role: "My own product · Nov 2026", org: "Tally",
+      did: ["Scoped, designed and shipped a live product in two days", "AI drafts tickets, code verifies quotes and dates, a person approves", "Two-way sync with Jira, Linear and GitHub"],
+      lesson: "In AI products, trust is the feature. Show the source and let people decide." }
+  ];
+  track.innerHTML = '<span class="fill"></span>' + STOPS.map((s, i) =>
+    `<button class="stop" role="tab" aria-selected="false" data-i="${i}"><span class="stop-dot">${s.icon}</span><span class="stop-name">${s.name}</span><span class="stop-when">${s.when}</span></button>`).join("");
+  const stops = $$(".stop", track), fill = $(".fill", track);
+  let cur = -1;
+  function show(i) {
+    if (i === cur || i < 0 || i >= STOPS.length) return;
+    cur = i;
+    const s = STOPS[i];
+    stops.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.classList.toggle("past", j < i); });
+    fill.style.width = `${(i / (STOPS.length - 1)) * 80}%`;
+    panel.style.setProperty("--pp", s.color);
+    panel.innerHTML = `
+      <div class="pp-left">
+        <p class="pp-role">${s.role}</p>
+        <p class="pp-org">${s.org}</p>
+        <ul class="pp-did">${s.did.map(d => `<li>${d}</li>`).join("")}</ul>
+      </div>
+      <div class="pp-right">
+        <p class="pp-k">What it taught me</p>
+        <p class="pp-lesson">${s.lesson}</p>
+        <div class="pp-nav">
+          <button data-step="-1" aria-label="Previous stop" ${i === 0 ? "disabled" : ""}>←</button>
+          <button data-step="1" aria-label="Next stop" ${i === STOPS.length - 1 ? "disabled" : ""}>→</button>
+        </div>
+      </div>`;
+    panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+  }
+  track.addEventListener("click", e => { const b = e.target.closest(".stop"); if (b) show(+b.dataset.i); });
+  panel.addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (b) show(cur + +b.dataset.step); });
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { show(cur + 1); stops[cur].focus(); }
+    if (e.key === "ArrowLeft") { show(cur - 1); stops[cur].focus(); }
+  });
+  show(0);
+})();
+
+/* =========================================================
+   Nav colour and reveals
+   ========================================================= */
+(() => {
+  const nav = $("#nav");
   const lights = $$(".light, .light-2");
-  scrub.innerHTML = scrub.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" ");
-  const words = $$(".w", scrub);
   let ticking = false;
   function frame() {
     ticking = false;
-    const vh = innerHeight, y = scrollY;
-    if (!reduced) {
-      const p = Math.min(1, y / (vh * 0.9));
-      heroIn.style.transform = `translateY(${p * 60}px) scale(${1 - p * 0.08})`;
-      heroIn.style.opacity = String(1 - p * 1.1);
-    }
-    const r = scrub.getBoundingClientRect();
-    const prog = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-    const lit = reduced ? words.length : Math.round(prog * words.length);
-    words.forEach((w, i) => w.classList.toggle("lit", i < lit));
     nav.classList.toggle("on-light", lights.some(s => { const b = s.getBoundingClientRect(); return b.top <= 26 && b.bottom > 26; }));
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-  addEventListener("resize", frame);
   frame();
-
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
