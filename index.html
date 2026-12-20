@@ -1,194 +1,334 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Lovepreet Singh, Product manager building GenAI and fintech products. Open to Product Intern and APM roles." />
+  <meta name="description" content="Lovepreet Singh, product manager building GenAI products. Open to Product Intern and APM roles." />
   <title>Lovepreet Singh · Product</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-  <nav class="nav" id="nav">
-    <a href="#" class="nav-logo">LS<span class="dot">.</span></a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#case-studies">Case Studies</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact" class="nav-cta">Let's talk</a></li>
-    </ul>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
-  </nav>
-
-  <header class="hero" id="hero">
-    <div class="hero-grid">
-      <div class="hero-content">
-        <h1 class="hero-title reveal">I build products that<br /><em>simplify complexity</em><br />and drive impact.</h1>
-        <p class="hero-sub reveal">Product intern building AI career advisory, admission journeys, and GenAI contact-center tools. I write PRDs engineers can ship, define KPIs teams trust, and prioritize with RICE.</p>
-        <div class="hero-actions reveal">
-          <a href="#case-studies" class="btn btn-primary">Read case studies</a>
-          <a href="Lovepreet_Singh.pdf" download class="btn btn-ghost">Download resume</a>
-        </div>
-      </div>
-      <div class="hero-signals reveal">
-        <p class="signals-label">Impact at a glance</p>
-        <div class="signal-cards">
-          <div class="signal-card" data-count="7" data-suffix="+"><span class="signal-num">0</span><span class="signal-desc">Systems integrated in admission journey</span></div>
-          <div class="signal-card" data-count="50" data-suffix="+"><span class="signal-num">0</span><span class="signal-desc">Agents enabled with real-time AI assist</span></div>
-          <div class="signal-card" data-count="5" data-suffix="+"><span class="signal-num">0</span><span class="signal-desc">Program funnels analyzed for optimization</span></div>
-          <div class="signal-card" data-count="35" data-suffix="%"><span class="signal-num">0</span><span class="signal-desc">3D pipeline time cut via automation</span></div>
-        </div>
-        <div class="priority-preview">
-          <span class="priority-tag">RICE</span><span class="priority-tag">PRD</span><span class="priority-tag">Cohort Analysis</span><span class="priority-tag">A/B Testing</span>
-        </div>
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#" class="brand"><span class="brand-mark">LS</span>Lovepreet Singh</a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#principles">How I work</a>
+        <a href="Lovepreet_Singh.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="theme-btn" id="theme-btn" aria-label="Switch colour theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a href="#contact" class="btn btn-small">Get in touch</a>
       </div>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><div class="scroll-line"></div></div>
   </header>
 
-  <section class="section about" id="about">
-    <div class="container">
-      <div class="section-header"><span class="section-num">01</span><h2>About</h2></div>
-      <div class="about-grid">
-        <blockquote class="about-quote">"Good PMs don't just write specs, they <strong>reduce ambiguity</strong>, <strong>align teams</strong>, and <strong>measure what ships</strong>."</blockquote>
-        <div class="about-body">
-          <p>I'm <strong>Lovepreet Singh</strong>, a final-year CS student at <strong>IIIT Una</strong> (B.Tech 2022-2026) targeting Product Intern and APM roles. I speak both <em>product</em> and <em>engineering</em>, from PRD-level requirements to multi-system workflows.</p>
-          <p>At <strong>UNIVO Education</strong>, I'm building an AI career advisory platform and revamping BSIL's digital admission journey across CRM, payments, and LMS. Previously at <strong>Darwix AI</strong> and <strong>Hero Fincorp</strong>, I shipped GenAI agent assist and fintech product specs.</p>
-          <ul class="about-facts">
-            <li><span>B.Tech CSE</span> IIIT Una · 2022-2026</li>
-            <li><span>Certified</span> Product Management Fundamentals (Dezkr)</li>
-            <li><span>Core</span> DSA, OS, DBMS, Networks · Agile (Scrum, Kanban)</li>
+  <main>
+    <section class="hero wrap">
+      <p class="status"><span class="status-dot"></span>Open to Product Intern and APM roles</p>
+      <h1 class="hero-title">I turn messy, multi-system problems into <span class="mark">AI products</span> people actually use.</h1>
+      <p class="hero-sub">Product intern at UNIVO, building an AI career advisor and a 7-system admission journey. Before that I shipped real-time agent assist at Darwix AI and lending workflows at Hero Fincorp. On the side I built Tally, a live product that turns meetings into tracked work.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn">See the work</a>
+        <a href="Lovepreet_Singh.pdf" download class="btn btn-ghost">Download resume</a>
+      </div>
+      <div class="hero-foot">
+        <span class="hero-foot-label">Worked with</span>
+        <ul class="cos">
+          <li>UNIVO Education</li>
+          <li>Darwix AI</li>
+          <li>Hero Fincorp</li>
+        </ul>
+        <span class="hero-foot-label">Studied at</span>
+        <ul class="cos"><li>IIIT Una, B.Tech CSE</li></ul>
+      </div>
+    </section>
+
+    <section class="section wrap" id="work">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <p>Products I helped define and ship at work. Open any of them for the full problem, approach and what I learned.</p>
+      </div>
+
+      <!-- Darwix -->
+      <article class="project reveal">
+        <div class="project-text">
+          <p class="project-co">Darwix AI <span>· Feb to May 2026</span></p>
+          <h3>Real-time agent assist for BFSI contact centers</h3>
+          <p class="project-lede">Agents on loan and callback calls had no live guidance, so answers depended on who picked up. I owned the PRD for an assist layer that listens to the call and suggests the next reply.</p>
+          <ul class="facts">
+            <li><strong>50+</strong> agents using it in production</li>
+            <li><strong>6</strong> GenAI KPIs I defined and tracked: latency, intent accuracy, adoption, resolution, escalation, usage</li>
+            <li><strong>5+</strong> voice workflows specified, with fallback and escalation paths</li>
           </ul>
+          <button class="link-btn" data-case="darwix">Read the case study <span aria-hidden="true">→</span></button>
+        </div>
+        <figure class="project-visual">
+          <div class="mock mock-call" data-anim>
+            <div class="mock-bar">
+              <span class="live"><i></i>Live call</span>
+              <span class="mono">Loan inquiry · 02:14</span>
+            </div>
+            <div class="turns">
+              <p class="turn cust"><b>Customer</b>I applied for a personal loan last week. Where is it stuck?</p>
+              <p class="turn agent"><b>Agent</b>Let me check that for you, one moment.</p>
+            </div>
+            <div class="assist">
+              <div class="assist-head">
+                <span>Suggested reply</span>
+                <span class="chip mono">intent: loan_status</span>
+              </div>
+              <p class="assist-text">Ask for the application ID, then confirm it is in document verification and share the expected timeline.</p>
+              <div class="assist-foot">
+                <span class="mono src">Source: Loan policy KB</span>
+                <span class="assist-btns"><span class="kbd">Use</span><span class="kbd ghost">Dismiss</span></span>
+              </div>
+            </div>
+          </div>
+          <figcaption>Recreated sketch of the agent view</figcaption>
+        </figure>
+      </article>
+
+      <!-- UNIVO -->
+      <article class="project reveal">
+        <div class="project-text">
+          <p class="project-co">UNIVO Education <span>· Jul 2026 to now</span></p>
+          <h3>An AI career advisor that earns the lead before asking for it</h3>
+          <p class="project-lede">Lead gen meant generic forms. I wrote the PRD for an advisor that gives students a skill-gap analysis and roadmap first, grounded so it only recommends programs that exist.</p>
+          <ul class="facts">
+            <li><strong>3</strong>-layer recommendation design: rules, career taxonomy, then RAG + LLM with guardrails</li>
+            <li><strong>7+</strong> systems in the admission journey I revamped: OTP, Salesforce, Amizone, payments, refunds, financing, LMS</li>
+            <li><strong>5+</strong> program funnels analysed at page level to find where students drop</li>
+          </ul>
+          <button class="link-btn" data-case="univo">Read the case study <span aria-hidden="true">→</span></button>
+        </div>
+        <figure class="project-visual">
+          <div class="mock mock-pipe" data-anim>
+            <div class="pipe-in">
+              <span class="avatar">R</span>
+              <div><b>Riya, B.Com 2024</b><span>Wants to move into data analytics</span></div>
+            </div>
+            <ol class="pipe">
+              <li><span class="mono step">Rules engine</span><span>Eligibility, budget, online or campus</span></li>
+              <li><span class="mono step">Career taxonomy</span><span>Data Analyst needs SQL, Excel, Statistics, Tableau</span></li>
+              <li><span class="mono step">RAG + LLM</span><span>Grounded in the live program catalogue</span></li>
+            </ol>
+            <div class="pipe-out">
+              <p class="out-label">Her roadmap</p>
+              <div class="gaps">
+                <span class="gap have">Excel</span><span class="gap">SQL</span><span class="gap">Statistics</span><span class="gap">Tableau</span>
+              </div>
+              <p class="out-match">Matched program <b>MBA, Business Analytics</b></p>
+            </div>
+          </div>
+          <figcaption>Recreated sketch of the recommendation flow</figcaption>
+        </figure>
+      </article>
+
+      <!-- Hero -->
+      <article class="project reveal">
+        <div class="project-text">
+          <p class="project-co">Hero Fincorp <span>· May to Aug 2025</span></p>
+          <h3>Dealer visibility and the H.Ai chatbot for lending ops</h3>
+          <p class="project-lede">Dealers couldn't see disbursal status, and inconsistent dealer codes broke workflows downstream. I defined the visibility features and mapped the chatbot's intents so common questions resolved without a human.</p>
+          <ul class="facts">
+            <li>Wrote PRD-level requirements for dealer portfolio and disbursal visibility</li>
+            <li>Mapped intents, triggers and fallbacks for H.Ai</li>
+            <li>Turned business rules into validation logic that standardised dealer codes across systems</li>
+          </ul>
+          <button class="link-btn" data-case="hero">Read the case study <span aria-hidden="true">→</span></button>
+        </div>
+        <figure class="project-visual">
+          <div class="mock mock-chat" data-anim>
+            <div class="mock-bar"><span><b>H.Ai</b> · Dealer assistant</span></div>
+            <div class="chat">
+              <p class="bubble me">Disbursal status for loan ending 2291?</p>
+              <p class="bubble bot">Disbursed today to your registered account. Want the full statement for this month?</p>
+            </div>
+            <div class="intent-map">
+              <div><span class="mono k">intent</span><span>disbursal_status</span></div>
+              <div><span class="mono k">trigger</span><span>loan ID present and dealer code valid</span></div>
+              <div><span class="mono k">fallback</span><span>hand off to ops with context</span></div>
+            </div>
+          </div>
+          <figcaption>Recreated sketch of an intent spec</figcaption>
+        </figure>
+      </article>
+
+      <div class="subhead">
+        <h3>Built on my own</h3>
+        <p>Products I scoped, designed and shipped end to end.</p>
+      </div>
+
+      <!-- Tally -->
+      <article class="project project-own reveal">
+        <div class="project-text">
+          <p class="project-co">Tally <span>· Personal product · Nov 2026</span> <span class="live-tag">Live</span></p>
+          <h3>Meeting promises, kept</h3>
+          <p class="project-lede">"I'll fix it by Wednesday" gets said in a meeting and then nobody writes it down. Tally reads the transcript, drafts owned and dated tickets, and keeps count of which promises were kept.</p>
+          <ul class="facts">
+            <li><strong>3 of 3</strong> spoken deadlines the AI got wrong in testing. Now the AI only copies the words and code works out the date.</li>
+            <li><strong>One key</strong> to accept a draft, shown next to the exact quote it came from</li>
+            <li><strong>Two-way sync</strong> with Jira, Linear and GitHub, plus Slack recaps and calendar briefs</li>
+            <li><strong>North star:</strong> % of promises kept on time</li>
+          </ul>
+          <div class="project-actions">
+            <a class="btn btn-small" href="https://usetally.netlify.app" target="_blank" rel="noopener">Try it, no sign-up ↗</a>
+            <button class="link-btn" data-case="tally">Read the case study <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <figure class="project-visual">
+          <div class="mock mock-tally" data-anim>
+            <div class="mock-bar"><span><b>Inbox</b> · Weekly product review</span><span class="mono">1 of 2</span></div>
+            <div class="tally-grid">
+              <div class="tally-tx">
+                <p><span class="mono t">01:18</span><b>Dev</b> Cost per activated user went up from ₹62 to ₹88.</p>
+                <p class="hot"><span class="mono t">01:30</span><b>Aditi</b> <u>Dev, can you pull a D7 retention cohort for referral versus organic by next Monday?</u></p>
+                <p><span class="mono t">01:44</span><b>Dev</b> Sure, by next Monday.</p>
+              </div>
+              <div class="tally-draft">
+                <span class="mono draft-id">DRAFT · PAY-13</span>
+                <b class="draft-title">Pull D7 retention cohort for referral vs organic</b>
+                <div class="draft-fields">
+                  <span><i>Owner</i>Dev Malhotra</span>
+                  <span><i>Due</i>Mon 16 Nov</span>
+                </div>
+                <ul class="checks">
+                  <li>Quote found word for word at 01:30</li>
+                  <li>Date worked out from "by next Monday"</li>
+                </ul>
+                <span class="accept">Accept <span class="kbd-in">A</span></span>
+              </div>
+            </div>
+          </div>
+          <figcaption>Recreated from the live app's review inbox</figcaption>
+        </figure>
+      </article>
+
+      <div class="more">
+        <h3 class="more-title">Other projects</h3>
+        <div class="more-grid">
+          <button class="mini reveal" data-case="resume-ai">
+            <span class="mini-kind">Personal project</span>
+            <span class="mini-title">AI resume screening</span>
+            <span class="mini-line">Scores each resume 0 to 100 against the JD and explains why, delivered into Google Sheets where recruiters already work.</span>
+            <span class="mini-cta">Read →</span>
+          </button>
+          <button class="mini reveal" data-case="photogrammetry">
+            <span class="mini-kind">Team project</span>
+            <span class="mini-title">Photogrammetry 3D pipeline</span>
+            <span class="mini-line">360° photos to an interactive campus model. Automation cut processing time by about 35%, at 92% colour accuracy.</span>
+            <span class="mini-cta">Read →</span>
+          </button>
+          <button class="mini reveal" data-case="leonardo">
+            <span class="mini-kind">Case study</span>
+            <span class="mini-title">LeonardoAI retention</span>
+            <span class="mini-line">Weekly cohorts and behaviour segments to find which first-week actions predict users who stay.</span>
+            <span class="mini-cta">Read →</span>
+          </button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section work" id="work">
-    <div class="container">
-      <div class="section-header"><span class="section-num">02</span><h2>Experience</h2></div>
-      <div class="timeline">
-        <article class="timeline-item">
-          <div class="timeline-meta"><time>Jul 2026 to Present</time><span class="timeline-co">UNIVO Education Pvt. Ltd.</span></div>
-          <div class="timeline-body">
-            <h3>Product Management Intern</h3><p class="timeline-loc">Noida · EdTech · AI Advisory</p>
-            <ul>
-              <li>Developed an AI Career Advisory Platform with personalized recommendations, skill-gap analysis, roadmaps, and program matching for value-first lead generation.</li>
-              <li>Architected AI recommendation workflows across Rules Engine, Career Taxonomy, and RAG + LLM layers with guardrails for grounded outputs.</li>
-              <li>Revamped BSIL's digital admission journey across 7+ integrations: OTP, Salesforce CRM, Amizone, payments, eligibility, refunds, financing, and LMS provisioning.</li>
-              <li>Investigated 5+ program funnels with weekly, monthly, and page-level analytics to trace metric shifts and surface optimization opportunities.</li>
-            </ul>
-            <div class="timeline-tags"><span>PRD</span><span>RAG</span><span>GA4</span><span>Funnel Analytics</span></div>
-          </div>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-meta"><time>Feb to May 2026</time><span class="timeline-co">Darwix AI</span></div>
-          <div class="timeline-body">
-            <h3>Product Management Intern</h3><p class="timeline-loc">Gurugram · GenAI · BFSI</p>
-            <ul>
-              <li>Owned PRD requirements & KPIs for Voice Automation across leads, callbacks & loan inquiries.</li>
-              <li>Shipped Real-Time Agent Assist for 50+ agents: LLM prompts, knowledge retrieval & contextual recommendations.</li>
-              <li>Monitored 6+ GenAI KPIs: latency, intent accuracy, adoption, resolution rate, escalation rate, and usage.</li>
-            </ul>
-            <div class="timeline-tags"><span>PRD</span><span>GenAI</span><span>KPIs</span><span>Roadmap</span></div>
-          </div>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-meta"><time>May to Aug 2025</time><span class="timeline-co">Hero Fincorp</span></div>
-          <div class="timeline-body">
-            <h3>Business Technology Solutions Associate Intern</h3><p class="timeline-loc">Gurugram · Fintech · Lending</p>
-            <ul>
-              <li>Defined PRD-level requirements for dealer portfolio & loan disbursal visibility features.</li>
-              <li>Mapped user intents, triggers & response flows for H.Ai chatbot to improve resolution efficiency.</li>
-              <li>Translated business rules into validation logic and standardized dealer codes across systems.</li>
-            </ul>
-            <div class="timeline-tags"><span>User Flows</span><span>Chatbot</span><span>Cross-functional</span></div>
-          </div>
-        </article>
+    <section class="section wrap" id="principles">
+      <div class="section-head">
+        <h2>How I work</h2>
+        <p>Things I learned the hard way on live products.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="section case-studies" id="case-studies">
-    <div class="container">
-      <div class="section-header"><span class="section-num">03</span><h2>Case Studies</h2><p class="section-desc">Click a card to explore problem → approach → impact</p></div>
-      <div class="case-grid">
-        <article class="case-card active" data-case="univo" tabindex="0" role="button" aria-pressed="true"><span class="case-badge">Internship</span><h3>AI Career Advisory & Admissions</h3><p>UNIVO · Lead gen, RAG recommendations & BSIL journey</p><span class="case-arrow">→</span></article>
-        <article class="case-card" data-case="darwix" tabindex="0" role="button" aria-pressed="false"><span class="case-badge">Internship</span><h3>Voice Automation & Agent Assist</h3><p>Darwix AI · GenAI for BFSI contact centers</p><span class="case-arrow">→</span></article>
-        <article class="case-card" data-case="hero" tabindex="0" role="button" aria-pressed="false"><span class="case-badge">Internship</span><h3>H.Ai Chatbot & Dealer Visibility</h3><p>Hero Fincorp · Lending operations product</p><span class="case-arrow">→</span></article>
-        <article class="case-card" data-case="resume-ai" tabindex="0" role="button" aria-pressed="false"><span class="case-badge">Personal</span><h3>AI Resume Screening System</h3><p>End-to-end recruiter workflow automation</p><span class="case-arrow">→</span></article>
-        <article class="case-card" data-case="photogrammetry" tabindex="0" role="button" aria-pressed="false"><span class="case-badge">Team Project</span><h3>Photogrammetry 3D Workflow</h3><p>360° datasets to interactive campus models</p><span class="case-arrow">→</span></article>
-        <article class="case-card" data-case="leonardo" tabindex="0" role="button" aria-pressed="false"><span class="case-badge">Case Study</span><h3>LeonardoAI User Retention</h3><p>Data-driven retention strategy for creative AI</p><span class="case-arrow">→</span></article>
-      </div>
-      <div class="case-detail" id="case-detail"></div>
-    </div>
-  </section>
-
-  <section class="section framework" id="framework">
-    <div class="container">
-      <div class="section-header"><span class="section-num">04</span><h2>How I Prioritize</h2></div>
-      <div class="rice-board">
-        <div class="rice-intro"><p>I use <strong>RICE</strong> to make trade-offs visible, especially when balancing GenAI model quality, latency, and adoption.</p></div>
-        <div class="rice-table-wrap">
-          <table class="rice-table">
-            <thead><tr><th>Initiative</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>Score</th></tr></thead>
-            <tbody>
-              <tr><td>AI Career Advisory (RAG layer)</td><td><div class="bar" style="--w:80%"></div></td><td><div class="bar bar-accent" style="--w:88%"></div></td><td><div class="bar" style="--w:72%"></div></td><td><div class="bar bar-muted" style="--w:65%"></div></td><td class="score">8.6</td></tr>
-              <tr><td>Real-Time Agent Assist</td><td><div class="bar" style="--w:85%"></div></td><td><div class="bar bar-accent" style="--w:90%"></div></td><td><div class="bar" style="--w:75%"></div></td><td><div class="bar bar-muted" style="--w:60%"></div></td><td class="score">8.5</td></tr>
-              <tr><td>Voice Automation Workflows</td><td><div class="bar" style="--w:70%"></div></td><td><div class="bar bar-accent" style="--w:85%"></div></td><td><div class="bar" style="--w:80%"></div></td><td><div class="bar bar-muted" style="--w:55%"></div></td><td class="score">8.2</td></tr>
-              <tr><td>Chatbot Intent Expansion</td><td><div class="bar" style="--w:65%"></div></td><td><div class="bar bar-accent" style="--w:70%"></div></td><td><div class="bar" style="--w:85%"></div></td><td><div class="bar bar-muted" style="--w:40%"></div></td><td class="score">7.8</td></tr>
-              <tr><td>Resume Screening MVP</td><td><div class="bar" style="--w:50%"></div></td><td><div class="bar bar-accent" style="--w:75%"></div></td><td><div class="bar" style="--w:70%"></div></td><td><div class="bar bar-muted" style="--w:35%"></div></td><td class="score">7.4</td></tr>
-            </tbody>
-          </table>
+      <div class="principles">
+        <div class="principle reveal">
+          <h3>Measure the model and the adoption separately</h3>
+          <p>At Darwix, intent accuracy could look great while agents ignored the suggestions. I track quality and usage as separate KPIs so neither hides the other.</p>
+        </div>
+        <div class="principle reveal">
+          <h3>Write the unhappy path first</h3>
+          <p>Voice and chat specs break on silence, escalation and bad data. My PRDs spell out fallbacks before the happy flow, so engineers aren't left guessing.</p>
+        </div>
+        <div class="principle reveal">
+          <h3>Ground the LLM before you scale it</h3>
+          <p>For career advice, rules and a taxonomy come before prompts. That gives recommendations you can explain and that never point at a program that doesn't exist.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section skills" id="skills">
-    <div class="container">
-      <div class="section-header"><span class="section-num">05</span><h2>Skills</h2></div>
-      <div class="skills-grid">
-        <div class="skill-block"><h3>Product & Analysis</h3><div class="skill-chips"><span>PRD Writing</span><span>Requirement Analysis</span><span>KPIs & Metrics</span><span>DAU / MAU / Churn</span><span>Workflow & System Design</span><span>Data Visualization</span><span>EDA</span><span>A/B Testing</span><span>User Research</span><span>Cohort Analysis</span><span>RICE</span><span>Market Research</span></div></div>
-        <div class="skill-block"><h3>Technical</h3><div class="skill-chips"><span>C/C++</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>MongoDB</span><span>SQL</span></div></div>
-        <div class="skill-block"><h3>Tools</h3><div class="skill-chips"><span>Git</span><span>Docker</span><span>Postman</span><span>Swagger</span><span>VS Code</span><span>n8n</span><span>Google Analytics 4</span><span>Tableau</span><span>Scrum</span><span>Kanban</span></div></div>
+    <section class="section wrap" id="experience">
+      <div class="section-head">
+        <h2>Experience</h2>
       </div>
-    </div>
-  </section>
+      <ol class="xp">
+        <li class="reveal">
+          <span class="xp-when mono">Jul 2026 to now</span>
+          <div class="xp-main"><b>Product Management Intern</b><span>UNIVO Education · Noida</span></div>
+          <span class="xp-tags">AI advisory · Admissions · Funnel analytics</span>
+        </li>
+        <li class="reveal">
+          <span class="xp-when mono">Feb to May 2026</span>
+          <div class="xp-main"><b>Product Management Intern</b><span>Darwix AI · Gurugram</span></div>
+          <span class="xp-tags">Voice automation · Agent assist · GenAI KPIs</span>
+        </li>
+        <li class="reveal">
+          <span class="xp-when mono">May to Aug 2025</span>
+          <div class="xp-main"><b>Business Technology Solutions Associate Intern</b><span>Hero Fincorp · Gurugram</span></div>
+          <span class="xp-tags">Lending ops · Chatbot · Requirements</span>
+        </li>
+        <li class="reveal">
+          <span class="xp-when mono">2022 to 2026</span>
+          <div class="xp-main"><b>B.Tech, Computer Science</b><span>IIIT Una</span></div>
+          <span class="xp-tags">Product Management Fundamentals, Dezkr</span>
+        </li>
+      </ol>
 
-  <section class="section contact" id="contact">
-    <div class="container">
-      <div class="contact-card">
-        <div class="contact-content">
-          <h2>Let's build something users love.</h2>
-          <p>Open to Product Intern & APM roles · Available for conversations</p>
-          <div class="contact-links">
-            <a href="mailto:lovepreetsingh40888@gmail.com" class="contact-link"><span class="contact-icon">✉</span> lovepreetsingh40888@gmail.com</a>
-            <a href="tel:+918307241021" class="contact-link"><span class="contact-icon">📞</span> +91 8307241021</a>
-          </div>
-          <div class="social-row">
-            <a href="https://www.linkedin.com/in/lovepreet-singh-641846358/" target="_blank" rel="noopener" class="social-btn">LinkedIn</a>
-            <a href="https://github.com/lovepreet166" target="_blank" rel="noopener" class="social-btn">GitHub</a>
-            <a href="Lovepreet_Singh.pdf" download class="social-btn social-resume">Resume</a>
-          </div>
-        </div>
-        <form class="contact-form" id="contact-form">
-          <label><span>Your name</span><input type="text" name="name" required placeholder="Jane Doe" /></label>
-          <label><span>Email</span><input type="email" name="email" required placeholder="you@company.com" /></label>
-          <label><span>Message</span><textarea name="message" rows="4" required placeholder="I'd love to discuss a PM role..."></textarea></label>
-          <button type="submit" class="btn btn-primary btn-full">Send message</button>
-        </form>
+      <div class="toolkit reveal">
+        <div><h3>Product</h3><p>PRDs, KPI design, RICE, funnel and cohort analysis, A/B testing, user research, workflow and system design</p></div>
+        <div><h3>Build</h3><p>SQL, JavaScript, React, Node.js, MongoDB, C/C++, n8n, Docker, Postman, Swagger</p></div>
+        <div><h3>Measure</h3><p>Google Analytics 4, Tableau, EDA, DAU / MAU / churn, Scrum and Kanban</p></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="footer">
-    <p>© 2026 Lovepreet Singh</p>
+    <section class="contact wrap" id="contact">
+      <h2>Hiring for a product role?<br />I'd like to hear about it.</h2>
+      <div class="contact-row">
+        <button class="email" id="copy-email" data-email="lovepreetsingh40888@gmail.com">
+          <span class="email-text">lovepreetsingh40888@gmail.com</span>
+          <span class="email-hint mono" id="copy-hint">Copy</span>
+        </button>
+      </div>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/lovepreet-singh-641846358/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/lovepreet166" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="tel:+918307241021">+91 83072 41021</a>
+        <a href="Lovepreet_Singh.pdf" download>Resume ↓</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>© 2026 Lovepreet Singh</span>
+    <span>Built by hand, hosted on GitHub Pages</span>
   </footer>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-scrim" data-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <button class="drawer-close" data-close aria-label="Close">×</button>
+      <div id="drawer-body"></div>
+    </aside>
+  </div>
+
   <script src="js/main.js"></script>
 </body>
 </html>

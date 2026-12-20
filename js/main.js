@@ -256,126 +256,131 @@ const CASES = {
         </ul>`
       }
     }
+  },
+  tally: {
+    title: "Tally: meeting promises, kept",
+    meta: "Personal product · Nov 2026 · Live at usetally.netlify.app",
+    link: { href: "https://usetally.netlify.app", label: "Try the live demo, no sign-up ↗" },
+    tabs: {
+      problem: {
+        heading: "The Problem",
+        body: `<p>Teams make commitments in meetings ("I'll fix the callback by Wednesday") that are never written down, have no owner, or are never followed up. AI note-takers stop at a summary, and ticket tools only start once someone types.</p>
+        <ul>
+          <li><strong>User:</strong> the PM who runs the meeting and wants owners and dates before people leave</li>
+          <li><strong>Buyer:</strong> their head of team, who wants proof the team does what it says</li>
+          <li><strong>Core risk:</strong> AI can read a meeting, but nobody trusts it to create work on their behalf</li>
+        </ul>`
+      },
+      approach: {
+        heading: "My Approach",
+        body: `<p>I designed the product around trust: AI drafts, code checks, and a person decides.</p>
+        <ul>
+          <li><strong>Review inbox:</strong> every draft shows the exact quote it came from, what code verified, and accepts with one key</li>
+          <li><strong>Deterministic dates:</strong> in testing the model got 3 of 3 spoken deadlines wrong, so the AI now only copies the words and code resolves the date</li>
+          <li><strong>Meeting as record:</strong> the transcript links every accepted ticket, decision and open question back to the line it came from</li>
+          <li><strong>Scope:</strong> shipped what we control (Jira, Linear and GitHub two-way sync, Zoom and Meet import, calendar briefs, bring-your-own AI key) and parked what depends on others (native meeting apps, Teams transcripts, billing)</li>
+        </ul>`
+      },
+      impact: {
+        heading: "Impact & Metrics",
+        body: `<p>A live product anyone can try. North star: % of promises kept on time. Input metrics: drafts accepted, owner and date set, reviewed the same day. Guardrails: "not a task" rate, quotes not found, reading time under 10 seconds.</p>`,
+        metrics: [
+          { value: "2 days", label: "Idea to live product" },
+          { value: "2 to 7 s", label: "To read a meeting" },
+          { value: "3 of 3", label: "AI date errors caught" },
+          { value: "72", label: "Checks passing in production" }
+        ]
+      },
+      learnings: {
+        heading: "Key Learnings",
+        body: `<ul>
+          <li>In AI products, <strong>trust is the feature</strong>: show the source and let people verify in a second</li>
+          <li><strong>Design from what only you do</strong>; generic dashboard layouts make a product look like everything else</li>
+          <li>Put it in front of <strong>real teams in week one</strong>. Next step: a pilot to prove follow-through goes up</li>
+        </ul>`
+      }
+    }
   }
 };
 
-const TAB_LABELS = { problem: "Problem", approach: "Approach", impact: "Impact", learnings: "Learnings" };
 
-function renderCase(caseId) {
-  const data = CASES[caseId];
-  if (!data) return;
-  const detail = document.getElementById("case-detail");
-  const tabKeys = Object.keys(data.tabs);
-  detail.innerHTML = `
-    <div class="case-detail-header">
-      <h3>${data.title}</h3>
-      <span class="case-detail-meta">${data.meta}</span>
-    </div>
-    <div class="case-tabs" role="tablist">
-      ${tabKeys.map((k, i) => `<button class="case-tab${i === 0 ? " active" : ""}" data-tab="${k}">${TAB_LABELS[k]}</button>`).join("")}
-    </div>
-    ${tabKeys.map((k, i) => {
-      const tab = data.tabs[k];
-      const metricsHtml = tab.metrics ? `<div class="case-metrics">${tab.metrics.map(m => `<div class="case-metric"><strong>${m.value}</strong><span>${m.label}</span></div>`).join("")}</div>` : "";
-      return `<div class="case-panel${i === 0 ? " active" : ""}" data-panel="${k}"><h4>${tab.heading}</h4>${tab.body}${k === "impact" ? metricsHtml : ""}</div>`;
-    }).join("")}`;
-  detail.querySelectorAll(".case-tab").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const tab = btn.dataset.tab;
-      detail.querySelectorAll(".case-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      detail.querySelectorAll(".case-panel").forEach(p => p.classList.toggle("active", p.dataset.panel === tab));
-    });
-  });
+/* ---------- Case study drawer ---------- */
+const ORDER = ["problem", "approach", "impact", "learnings"];
+const LABELS = { problem: "Problem", approach: "Approach", impact: "Impact", learnings: "What I learned" };
+const drawer = document.getElementById("drawer");
+const drawerBody = document.getElementById("drawer-body");
+let lastTrigger = null;
+
+function openCase(id, trigger) {
+  const c = CASES[id];
+  if (!c) return;
+  const metrics = (c.tabs.impact && c.tabs.impact.metrics) || [];
+  const numeric = metrics.filter(m => /\d/.test(m.value));
+  drawerBody.innerHTML = `
+    <p class="cs-meta">${c.meta}</p>
+    <h2 class="cs-title" id="drawer-title">${c.title}</h2>
+    ${numeric.length ? `<div class="cs-metrics">${numeric.map(m => `<div class="cs-metric"><strong>${m.value}</strong><span>${m.label}</span></div>`).join("")}</div>` : ""}
+    ${ORDER.filter(k => c.tabs[k]).map(k => `<section class="cs-section"><h3>${LABELS[k]}</h3>${c.tabs[k].body}</section>`).join("")}
+    ${c.link ? `<div class="cs-link"><a class="btn" href="${c.link.href}" target="_blank" rel="noopener">${c.link.label}</a></div>` : ""}`;
+  lastTrigger = trigger || null;
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lock");
+  drawer.querySelector(".drawer-panel").scrollTop = 0;
+  drawer.querySelector(".drawer-close").focus();
 }
+function closeCase() {
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("lock");
+  if (lastTrigger) lastTrigger.focus();
+}
+document.querySelectorAll("[data-case]").forEach(el => el.addEventListener("click", () => openCase(el.dataset.case, el)));
+drawer.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeCase));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("open")) closeCase(); });
 
-document.querySelectorAll(".case-card").forEach(card => {
-  const select = () => {
-    document.querySelectorAll(".case-card").forEach(c => {
-      c.classList.toggle("active", c === card);
-      c.setAttribute("aria-pressed", c === card);
-    });
-    renderCase(card.dataset.case);
-  };
-  card.addEventListener("click", select);
-  card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
+/* ---------- Theme ---------- */
+document.getElementById("theme-btn").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("theme", next);
 });
 
-renderCase("univo");
+/* ---------- Top bar border on scroll ---------- */
+const topbar = document.getElementById("topbar");
+const onScroll = () => topbar.classList.toggle("scrolled", window.scrollY > 8);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
-const nav = document.getElementById("nav");
-window.addEventListener("scroll", () => nav.classList.toggle("scrolled", window.scrollY > 40), { passive: true });
-
-const toggle = document.querySelector(".nav-toggle");
-const links = document.querySelector(".nav-links");
-if (toggle) {
-  toggle.addEventListener("click", () => {
-    const open = links.classList.toggle("open");
-    toggle.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", open);
-  });
-  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-    links.classList.remove("open");
-    toggle.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-  }));
-}
-
-document.querySelectorAll(".reveal").forEach(el => {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("visible"); obs.unobserve(entry.target); } });
-  }, { threshold: 0.15 });
-  obs.observe(el);
-});
-
-function animateCounter(el, target, suffix = "") {
-  const dur = 1800, start = performance.now();
-  const tick = now => {
-    const p = Math.min((now - start) / dur, 1);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
-
-const counterObserver = new IntersectionObserver(entries => {
+/* ---------- Reveal and mock entrance ---------- */
+const io = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
-    const card = entry.target;
-    animateCounter(card.querySelector(".signal-num"), parseInt(card.dataset.count, 10), card.dataset.suffix || "");
-    counterObserver.unobserve(card);
+    entry.target.classList.add("in");
+    entry.target.querySelectorAll("[data-anim]").forEach(m => m.classList.add("play"));
+    io.unobserve(entry.target);
   });
-}, { threshold: 0.5 });
-document.querySelectorAll(".signal-card").forEach(c => counterObserver.observe(c));
+}, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-document.querySelectorAll(".section").forEach(s => {
-  s.style.opacity = "0";
-  s.style.transform = "translateY(30px)";
-  s.style.transition = "opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1)";
-  new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.style.opacity = "1"; entry.target.style.transform = "translateY(0)"; }
-    });
-  }, { threshold: 0.08 }).observe(s);
+/* ---------- Copy email ---------- */
+const emailBtn = document.getElementById("copy-email");
+const hint = document.getElementById("copy-hint");
+emailBtn.addEventListener("click", async () => {
+  const email = emailBtn.dataset.email;
+  try {
+    await navigator.clipboard.writeText(email);
+    hint.textContent = "Copied";
+    setTimeout(() => (hint.textContent = "Copy"), 1800);
+  } catch {
+    window.location.href = `mailto:${email}`;
+  }
 });
 
-const riceObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    entry.target.querySelectorAll(".bar").forEach((bar, i) => {
-      const w = bar.style.getPropertyValue("--w");
-      bar.style.width = "0";
-      setTimeout(() => { bar.style.width = w; bar.style.transition = "width 1s cubic-bezier(0.22,1,0.36,1)"; }, i * 80);
-    });
-    riceObserver.unobserve(entry.target);
-  });
-}, { threshold: 0.3 });
-const riceBoard = document.querySelector(".rice-board");
-if (riceBoard) riceObserver.observe(riceBoard);
-
-document.getElementById("contact-form")?.addEventListener("submit", e => {
-  e.preventDefault();
-  const fd = new FormData(e.target);
-  const subject = encodeURIComponent(`Portfolio inquiry from ${fd.get("name")}`);
-  const body = encodeURIComponent(`From: ${fd.get("name")} (${fd.get("email")})\n\n${fd.get("message")}`);
-  window.location.href = `mailto:lovepreetsingh40888@gmail.com?subject=${subject}&body=${body}`;
-});
+/* ---------- Deep link: #case-<id> opens that case study ---------- */
+const fromHash = () => {
+  const m = location.hash.match(/^#case-(.+)$/);
+  if (m && CASES[m[1]]) openCase(m[1]);
+};
+window.addEventListener("hashchange", fromHash);
+fromHash();
