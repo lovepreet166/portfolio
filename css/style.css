@@ -65,8 +65,9 @@ kbd, .mono { font-family: var(--mono); letter-spacing: 0; }
 /* ---------- Hero ---------- */
 .hero { position: relative; padding: 128px 22px 0; overflow: hidden; }
 .hero-top { position: relative; max-width: var(--w); margin: 0 auto; }
+.hero-photo { position: absolute; right: 0; top: 0; width: 196px; height: 236px; object-position: 50% 18%; object-fit: cover; border-radius: 28px; box-shadow: 0 0 0 1px var(--d-line), 0 30px 60px -20px rgba(0, 0, 0, 0.8); opacity: 0; animation: up 1.2s var(--ease) 0.3s forwards; }
 .hero::before { content: ""; position: absolute; top: -30%; right: -15%; width: 70%; height: 90%; background: radial-gradient(50% 50% at 50% 50%, rgba(15, 123, 108, 0.22), transparent 70%); pointer-events: none; }
-.hero-grid { position: relative; max-width: var(--w); margin: 0 auto; padding-bottom: 110px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 64px; align-items: start; margin-top: 40px; }
+.hero-grid { position: relative; max-width: var(--w); margin: 0 auto; padding-bottom: 110px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 64px; align-items: start; margin-top: 64px; }
 .hero-hi { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--d-muted); opacity: 0; animation: up 1s var(--ease) 0.05s forwards; }
 .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.18); flex: none; }
 .hero-title { margin-top: 20px; font-size: clamp(2.6rem, 6.6vw, 5.4rem); font-weight: 700; letter-spacing: -0.05em; line-height: 0.98; color: #fff; opacity: 0; animation: up 1.1s var(--ease) 0.15s forwards; }
@@ -501,6 +502,7 @@ body.lock { overflow: hidden; }
   .approach-in { grid-template-columns: 1fr; gap: 40px; }
   .approach-head { position: static; }
   .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+  .hero-photo { width: 170px; height: 212px; border-radius: 22px; }
   .path-panel { grid-template-columns: 1fr; }
   .pp-left { border-right: 0; border-bottom: 1px solid var(--line); }
   .kit { grid-template-columns: 1fr; gap: 24px; }
@@ -532,6 +534,7 @@ body.lock { overflow: hidden; }
   .drawer-close { margin-right: -6px; }
   .work, .more, .approach, .path { padding-top: 100px; padding-bottom: 100px; }
   .hero { padding-top: 110px; }
+  .hero-photo { position: static; display: block; width: 96px; height: 96px; border-radius: 50%; object-position: 50% 20%; margin-bottom: 22px; }
   .logos { margin-top: 48px; }
   .hero-grid { padding-bottom: 80px; }
   .logos-row { gap: 20px 36px; }
