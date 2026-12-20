@@ -575,11 +575,23 @@ $$(".acc-item").forEach(item => {
       </div>`;
     panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
   }
-  track.addEventListener("click", e => { const b = e.target.closest(".stop"); if (b) show(+b.dataset.i); });
-  panel.addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (b) show(cur + +b.dataset.step); });
+  // Auto-advance every 10 s while the panel is on screen; any manual step restarts the timer.
+  const STEP = 10000; let t0 = performance.now(), visible = false, elapsed = 0;
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (!visible || document.hidden) { t0 = now - elapsed; return; }
+    elapsed = now - t0;
+    const sel = stops[cur]; if (sel) sel.style.setProperty("--p", Math.min(1, elapsed / STEP));
+    if (elapsed >= STEP) { reset(); show((cur + 1) % STOPS.length); }
+  }
+  function reset() { elapsed = 0; t0 = performance.now(); stops.forEach(b => b.style.setProperty("--p", 0)); }
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(panel);
+  requestAnimationFrame(tick);
+  track.addEventListener("click", e => { const b = e.target.closest(".stop"); if (b) { reset(); show(+b.dataset.i); } });
+  panel.addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (b) { reset(); show(cur + +b.dataset.step); } });
   track.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight") { show(cur + 1); stops[cur].focus(); }
-    if (e.key === "ArrowLeft") { show(cur - 1); stops[cur].focus(); }
+    if (e.key === "ArrowRight") { reset(); show(cur + 1); stops[cur].focus(); }
+    if (e.key === "ArrowLeft") { reset(); show(cur - 1); stops[cur].focus(); }
   });
   show(0);
 })();
