@@ -111,6 +111,7 @@ kbd, .mono { font-family: var(--mono); letter-spacing: 0; }
 .stop { position: relative; display: grid; justify-items: center; gap: 12px; padding: 0 6px 6px; text-align: center; }
 .stop-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--line-2); transition: box-shadow 0.5s ease, transform 0.6s var(--ease), background 0.3s; }
 .stop-dot img { max-width: 36px; max-height: 22px; }
+.stop-dot img.full { max-width: none; max-height: none; width: 82%; height: 82%; object-fit: contain; }
 .stop-dot b { font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
 .stop:hover .stop-dot { transform: scale(1.06); }
 .stop[aria-selected="true"] .stop-dot { box-shadow: inset 0 0 0 2px var(--ink), 0 10px 24px -10px rgba(0, 0, 0, 0.35); transform: scale(1.1); }
@@ -550,12 +551,20 @@ body.lock { overflow: hidden; }
   .hero-grid { padding-bottom: 80px; }
   .logos-row { gap: 20px 36px; }
   .lg-hero { height: 28px; } .lg-darwix { height: 30px; } .lg-univo { height: 22px; }
-  .path-track { grid-template-columns: repeat(5, minmax(64px, 1fr)); overflow-x: auto; scrollbar-width: none; margin-left: -22px; margin-right: -22px; padding: 4px 22px 0; }
-  .path-track::-webkit-scrollbar { display: none; }
-  .stop-name { font-size: 12.5px; }
-  .stop-when { font-size: 11px; }
-  .stop-dot { width: 50px; height: 50px; }
-  .path-track::before, .path-track .fill { top: 24px; }
+  .path-track { grid-template-columns: repeat(5, 1fr); overflow: visible; margin: 40px -8px 0; padding: 10px 0 0; }
+  .stop { padding: 0 2px 4px; gap: 10px; }
+  .stop-name { font-size: 11.5px; line-height: 1.2; letter-spacing: -0.01em; }
+  .stop-when { font-size: 10.5px; margin-top: -6px; }
+  .stop-dot { width: 46px; height: 46px; }
+  .stop-dot img { max-width: 30px; max-height: 18px; }
+  .stop-dot b { font-size: 11px; }
+  .stop[aria-selected="true"] .stop-dot { transform: scale(1.06); }
+  .stop[aria-selected="true"] .stop-dot::after { inset: -5px; }
+  .path-track::before, .path-track .fill { top: 33px; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .nums div { min-width: 0; }
+  .nums dt { font-size: 1.6rem; }
+  .nums dd { font-size: 12.5px; margin-top: 6px; }
   .pp-left, .pp-right { padding: 28px 24px; }
   .snap { padding: 22px; }
   .snap-list div { grid-template-columns: 84px 1fr; }

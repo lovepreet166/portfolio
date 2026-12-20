@@ -527,7 +527,7 @@ $$(".acc-item").forEach(item => {
   const track = $("#path-track"), panel = $("#path-panel");
   if (!track) return;
   const STOPS = [
-    { name: "IIIT Una", when: "2022", icon: "<b>IIIT</b>", color: "#2f6fde",
+    { name: "IIIT Una", when: "2022", icon: '<img class="full" src="img/iiit-una.png" alt="">', color: "#b5622a",
       role: "B.Tech, Computer Science · 2022 to 2026", org: "IIIT Una",
       did: ["Data structures, operating systems, databases and networks", "Full-stack projects in React, Node.js and MongoDB", "Product Management Fundamentals certification, Dezkr"],
       lesson: "Knowing how systems are built means I can write specs engineers don't have to guess at." },
