@@ -582,8 +582,8 @@ $$(".acc-item").forEach(item => {
     if (!panel.innerHTML.trim() || reduced) swap();
     else { panel.classList.add("out"); swapT = setTimeout(swap, 320); }
   }
-  // Auto-advance every 8 s while the journey is on screen; any manual step restarts the timer.
-  const STEP = 8000; let t0 = performance.now(), visible = false, elapsed = 0;
+  // Auto-advance every 12 s while the journey is on screen; any manual step restarts the timer.
+  const STEP = 12000; let t0 = performance.now(), visible = false, elapsed = 0;
   function tick(now) {
     requestAnimationFrame(tick);
     if (!visible || document.hidden) { t0 = now - elapsed; return; }
