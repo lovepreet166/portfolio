@@ -402,12 +402,12 @@ $$(".acc-item").forEach(item => {
       did: ["PRD and KPIs for voice automation across leads, callbacks and loan inquiries", "Real-time agent assist shipped to 50+ agents", "Six GenAI KPIs: latency, intent accuracy, adoption, resolution, escalation, usage"],
       lesson: "Accuracy isn't adoption. A suggestion nobody uses is worth nothing, so I measure both." },
     { name: "UNIVO", when: "Mid 2026", icon: '<img src="img/univo.png" alt="" style="max-width:42px">', color: "#e8742c",
-      role: "Product Management Intern · Jul 2026 to now", org: "UNIVO Education",
+      role: "Product Management Intern · Jul to Oct 2026", org: "UNIVO Education",
       did: ["AI career advisor built on rules, a career taxonomy and RAG with guardrails", "BSIL admission journey revamped across 7+ systems", "Page-level funnel analysis across 5+ programs"],
       lesson: "Ground the AI before you scale it. Rules and real data first, prompts last." },
     { name: "Tally", when: "Nov 2026", icon: "<b>Tally</b>", color: "#0f7b6c",
-      role: "My own product · Nov 2026", org: "Tally",
-      did: ["Scoped, designed and shipped a live product in two days", "AI drafts tickets, code verifies quotes and dates, a person approves", "Two-way sync with Jira, Linear and GitHub"],
+      role: "My own product · Prototype, Nov 2026", org: "Tally",
+      did: ["Scoped, designed and built a working prototype in two days", "AI drafts tickets, code verifies quotes and dates, a person approves", "Two-way sync with Jira, Linear and GitHub"],
       lesson: "In AI products, trust is the feature. Show the source and let people decide." }
   ];
   track.innerHTML = '<span class="fill"></span>' + STOPS.map((s, i) =>

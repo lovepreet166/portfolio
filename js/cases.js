@@ -2,7 +2,7 @@
 const CASES = {
   univo: {
     title: "AI Career Advisory & Digital Admissions",
-    meta: "UNIVO Education · Product Management Intern · Jul 2026 to Present",
+    meta: "UNIVO Education · Product Management Intern · Jul to Oct 2026",
     tabs: {
       problem: {
         heading: "The Problem",
@@ -262,7 +262,7 @@ const CASES = {
   },
   tally: {
     title: "Tally: meeting promises, kept",
-    meta: "Personal product · Nov 2026 · Live at usetally.netlify.app",
+    meta: "Personal product · Nov 2026 · Prototype, launching soon",
     link: { href: "https://drive.google.com/file/d/1eqwXsKK0WZyoaBDB6fxaBetohd-cLHV9/view", label: "Read the full case study ↗" },
     tabs: {
       problem: {
@@ -286,12 +286,12 @@ const CASES = {
       },
       impact: {
         heading: "Impact & Metrics",
-        body: `<p>A live product anyone can try. North star: % of promises kept on time. Input metrics: drafts accepted, owner and date set, reviewed the same day. Guardrails: "not a task" rate, quotes not found, reading time under 10 seconds.</p>`,
+        body: `<p>A working prototype, launching soon. North star: % of promises kept on time. Input metrics: drafts accepted, owner and date set, reviewed the same day. Guardrails: "not a task" rate, quotes not found, reading time under 10 seconds.</p>`,
         metrics: [
-          { value: "2 days", label: "Idea to live product" },
+          { value: "2 days", label: "Idea to working prototype" },
           { value: "2 to 7 s", label: "To read a meeting" },
           { value: "3 of 3", label: "AI date errors caught" },
-          { value: "72", label: "Checks passing in production" }
+          { value: "72", label: "Automated checks passing" }
         ]
       },
       learnings: {
