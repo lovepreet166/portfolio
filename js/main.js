@@ -220,32 +220,32 @@ const voiceBot = (() => {
   if (!root) return null;
   const log = $("#vb-log"), choices = $("#vb-choices"), wave = $("#vb-wave"), clock = $("#vb-clock");
   const soundBtn = $("#vb-sound"), scoreEl = $("#vb-score");
-  const canSpeak = "speechSynthesis" in window;
   let sound = false, runId = 0, timer = null, secs = 0, st = {};
 
   const N = {
-    start: { say: "Hi, this is Aria, ANAROCK's assistant. You enquired about 2 and 3 BHK homes in Gurugram yesterday. Is now a good time for two minutes?",
-      opts: [["Yes, go ahead", () => { set("time", "Yes"); return "budget"; }], ["I'm busy, call me later", () => { set("time", "Busy right now"); return "later"; }, 1]] },
-    later: { say: "No problem at all. Would 6 PM today work for a quick call?",
-      opts: [["6 PM works", () => { st.end = "callback"; set("next", "Callback today, 6 PM"); return "bye_cb"; }], ["Tomorrow morning is better", () => { st.end = "callback"; set("next", "Callback tomorrow, 10 AM"); return "bye_cb"; }]] },
-    bye_cb: { say: "Noted. I'll call you then. Have a good day!", end: true },
-    budget: { say: "Great. What budget are you looking at?",
-      opts: [["Around ₹1.2 crore", () => { st.budget = "hi"; set("budget", "₹1 – 1.5 Cr"); return "config"; }],
-             ["Under ₹80 lakh", () => { st.budget = "lo"; set("budget", "Under ₹80 L"); return "config"; }],
-             ["Not sure yet", () => { st.budget = "unk"; set("budget", "Not shared yet"); return "config"; }]] },
-    config: { say: "And are you looking for a 2 BHK or a 3 BHK?",
+    start: { say: "Hi, main Aria bol rahi hoon, ANAROCK se. Aapne kal Gurugram mein 2 aur 3 BHK homes ke baare mein enquiry ki thi. Kya abhi do minute baat ho sakti hai?",
+      opts: [["Haan, boliye", () => { set("time", "Yes"); return "budget"; }], ["Abhi busy hoon, baad mein call karo", () => { set("time", "Busy right now"); return "later"; }, 1]] },
+    later: { say: "Koi baat nahi. Aaj shaam 6 baje call karun?",
+      opts: [["Haan, 6 baje theek hai", () => { st.end = "callback"; set("next", "Callback today, 6 PM"); return "bye_cb"; }], ["Kal subah better rahega", () => { st.end = "callback"; set("next", "Callback tomorrow, 10 AM"); return "bye_cb"; }]] },
+    bye_cb: { say: "Theek hai, main tab call karungi. Aapka din achha rahe!", end: true },
+    budget: { say: "Badhiya! Aapka budget kitna hai?",
+      opts: [["Lagbhag 1.2 crore", () => { st.budget = "hi"; set("budget", "₹1 – 1.5 Cr"); return "config"; }],
+             ["80 lakh se kam", () => { st.budget = "lo"; set("budget", "Under ₹80 L"); return "config"; }],
+             ["Abhi decide nahi kiya", () => { st.budget = "unk"; set("budget", "Not shared yet"); return "config"; }]] },
+    config: { say: "Aur aap 2 BHK dekh rahe hain ya 3 BHK?",
       opts: [["3 BHK", () => { st.config = 3; set("config", "3 BHK"); return "timeline"; }], ["2 BHK", () => { st.config = 2; set("config", "2 BHK"); return "timeline"; }],
-             ["Can I talk to a person?", () => { st.end = "handoff"; set("next", "Warm transfer to advisor"); return "handoff"; }, 1]] },
-    handoff: { say: "Of course. I'm connecting you to a property advisor now, and they'll see everything you've told me so far.", end: true, sys: "Transferred to advisor with the lead profile" },
-    timeline: { say: "When are you planning to move in?",
-      opts: [["Within 6 months", () => { st.soon = true; set("timeline", "Within 6 months"); return "offer"; }], ["Just exploring for now", () => { st.soon = false; set("timeline", "Exploring, no date"); return "offer"; }]] },
-    offer: { say: () => st.budget === "lo" && st.config === 3
-        ? "3 BHKs under 80 lakh are limited in Gurugram, but two projects on Dwarka Expressway come close. Would you like to see them this weekend?"
-        : "There are three projects on Golf Course Extension Road that match what you want. Shall I book a site visit this weekend?",
-      opts: [["Saturday morning works", () => { st.end = "visit"; set("next", "Site visit, Sat 11 AM"); return "bye_visit"; }],
-             ["Send details on WhatsApp first", () => { st.end = "whatsapp"; set("next", "WhatsApp brochures, follow up in 2 days"); return "bye_wa"; }]] },
-    bye_visit: { say: "Done. Saturday at 11 AM is booked, and an advisor will call you on Friday to confirm.", end: true },
-    bye_wa: { say: "Sure, I'm sending the brochures on WhatsApp now and I'll check back in two days.", end: true }
+             ["Kisi insaan se baat karni hai", () => { st.end = "handoff"; set("next", "Warm transfer to advisor"); return "handoff"; }, 1]] },
+    handoff: { say: "Bilkul. Main aapko abhi property advisor se connect kar rahi hoon, aur unhe aapki saari details dikh jayengi.", end: true, sys: "Transferred to advisor with the lead profile" },
+    timeline: { say: "Aap kab tak shift hona chahte hain?",
+      opts: [["6 mahine ke andar", () => { st.soon = true; set("timeline", "Within 6 months"); return "offer"; }], ["Abhi bas dekh rahe hain", () => { st.soon = false; set("timeline", "Exploring, no date"); return "offer"; }]] },
+    offer: { audio: () => (st.budget === "lo" && st.config === 3 ? "offer_a" : "offer_b"),
+      say: () => st.budget === "lo" && st.config === 3
+        ? "Gurugram mein 80 lakh ke andar 3 BHK kam hain, par Dwarka Expressway par do projects kaafi close hain. Is weekend dekhna chahenge?"
+        : "Golf Course Extension Road par teen projects aapki requirement se match karte hain. Is weekend site visit book kar doon?",
+      opts: [["Saturday subah chalega", () => { st.end = "visit"; set("next", "Site visit, Sat 11 AM"); return "bye_visit"; }],
+             ["Pehle WhatsApp pe details bhej do", () => { st.end = "whatsapp"; set("next", "WhatsApp brochures, follow up in 2 days"); return "bye_wa"; }]] },
+    bye_visit: { say: "Ho gaya! Saturday subah 11 baje ka visit book hai, aur Friday ko advisor confirm karne ke liye call karenge.", end: true },
+    bye_wa: { say: "Zaroor, main abhi WhatsApp par brochures bhej rahi hoon, aur do din mein follow up karungi.", end: true }
   };
 
   function set(f, v) {
@@ -256,20 +256,19 @@ const voiceBot = (() => {
     log.insertAdjacentHTML("beforeend", `<div class="vb-msg ${cls}">${who ? `<span>${who}</span>` : ""}<p>${esc(text)}</p></div>`);
     log.scrollTop = log.scrollHeight;
   }
-  function speak(text, id) {
+  let audio = null;
+  function speak(text, key, id) {
     return new Promise(res => {
       wave.classList.add("on");
-      const done = () => { if (id === runId) wave.classList.remove("on"); res(); };
-      if (sound && canSpeak) {
-        const u = new SpeechSynthesisUtterance(text);
-        const v = speechSynthesis.getVoices().find(v => /en-IN/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang));
-        if (v) u.voice = v;
-        u.rate = 1.05;
-        u.onend = done; u.onerror = done;
-        speechSynthesis.speak(u);
-      } else {
-        setTimeout(done, reduced ? 0 : Math.min(2600, Math.max(900, text.length * 22)));
-      }
+      let finished = false;
+      const done = () => { if (finished) return; finished = true; if (id === runId) wave.classList.remove("on"); res(); };
+      const fallback = () => setTimeout(done, reduced ? 0 : Math.min(2800, Math.max(1000, text.length * 24)));
+      if (sound) {
+        audio = new Audio(`audio/${key}.mp3`);
+        audio.onended = done;
+        audio.onerror = () => fallback();
+        audio.play().catch(fallback);
+      } else fallback();
     });
   }
   function score() {
@@ -296,9 +295,10 @@ const voiceBot = (() => {
   async function go(key, id) {
     const n = N[key];
     const text = typeof n.say === "function" ? n.say() : n.say;
+    const clip = n.audio ? n.audio() : key;
     choices.innerHTML = "";
     add("bot", "Aria · voice bot", text);
-    await speak(text, id);
+    await speak(text, clip, id);
     if (id !== runId) return;
     if (n.sys) add("sys", "", n.sys);
     if (n.end) { clearInterval(timer); endCard(); return; }
@@ -314,7 +314,7 @@ const voiceBot = (() => {
   }
   function run() {
     const id = ++runId;
-    if (canSpeak) speechSynthesis.cancel();
+    if (audio) audio.pause();
     st = {}; log.innerHTML = ""; secs = 0; clock.textContent = "00:00";
     $$("#vb-fields dd").forEach(dd => { dd.textContent = "–"; dd.classList.add("none"); });
     scoreEl.className = "vb-score"; $("b", scoreEl).textContent = "–";
@@ -323,13 +323,12 @@ const voiceBot = (() => {
     add("sys", "", "Calling lead from the Gurugram campaign…");
     setTimeout(() => go("start", id), reduced ? 0 : 900);
   }
-  function stop() { runId++; clearInterval(timer); wave.classList.remove("on"); if (canSpeak) speechSynthesis.cancel(); }
-  if (!canSpeak) soundBtn.hidden = true;
+  function stop() { runId++; clearInterval(timer); wave.classList.remove("on"); if (audio) audio.pause(); }
   soundBtn.addEventListener("click", () => {
     sound = !sound;
     soundBtn.setAttribute("aria-pressed", sound);
     soundBtn.textContent = sound ? "Sound on" : "Sound off";
-    if (!sound && canSpeak) speechSynthesis.cancel();
+    if (!sound && audio) audio.pause();
   });
   let started = false;
   return { show() { if (!started) { started = true; run(); } }, stop() { started = false; stop(); } };
