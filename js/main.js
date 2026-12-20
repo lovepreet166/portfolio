@@ -575,8 +575,8 @@ $$(".acc-item").forEach(item => {
       </div>`;
     panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
   }
-  // Auto-advance every 10 s while the panel is on screen; any manual step restarts the timer.
-  const STEP = 10000; let t0 = performance.now(), visible = false, elapsed = 0;
+  // Auto-advance every 5 s while the journey is on screen; any manual step restarts the timer.
+  const STEP = 5000; let t0 = performance.now(), visible = false, elapsed = 0;
   function tick(now) {
     requestAnimationFrame(tick);
     if (!visible || document.hidden) { t0 = now - elapsed; return; }
@@ -585,7 +585,7 @@ $$(".acc-item").forEach(item => {
     if (elapsed >= STEP) { reset(); show((cur + 1) % STOPS.length); }
   }
   function reset() { elapsed = 0; t0 = performance.now(); stops.forEach(b => b.style.setProperty("--p", 0)); }
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(panel);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.15 }).observe(panel.closest("section") || panel);
   requestAnimationFrame(tick);
   track.addEventListener("click", e => { const b = e.target.closest(".stop"); if (b) { reset(); show(+b.dataset.i); } });
   panel.addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (b) { reset(); show(cur + +b.dataset.step); } });
