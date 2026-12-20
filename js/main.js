@@ -1,386 +1,432 @@
-/* Case study content, shared across all portfolio versions */
-const CASES = {
-  univo: {
-    title: "AI Career Advisory & Digital Admissions",
-    meta: "UNIVO Education · Product Management Intern · Jul 2026 to Present",
-    tabs: {
-      problem: {
-        heading: "The Problem",
-        body: `<p>Prospective students needed trustworthy career guidance before enrolling, while BSIL's admission journey spanned many systems, creating drop-off, integration gaps, and slow ops handoffs.</p>
-        <ul>
-          <li>Lead generation lacked value-first touchpoints beyond generic forms</li>
-          <li>Career recommendations needed to be personalized yet grounded in program reality</li>
-          <li>Admission flows touched OTP, CRM, payments, eligibility, refunds, financing, and LMS, with fragile handoffs</li>
-        </ul>`
-      },
-      approach: {
-        heading: "My Approach",
-        body: `<p>I shaped product requirements for an AI career advisory experience and mapped the end-to-end admission journey across teams and vendors.</p>
-        <ul>
-          <li><strong>Career advisory PRD:</strong> Skill-gap analysis, roadmaps, and program recommendations designed for lead gen that leads with value</li>
-          <li><strong>3-layer AI architecture:</strong> Rules Engine + Career Taxonomy + RAG/LLM with guardrails for reliable, explainable recommendations</li>
-          <li><strong>Admission journey revamp:</strong> Documented 7+ integrations (Salesforce, Amizone, payments, eligibility, refunds, financing, LMS provisioning)</li>
-          <li><strong>Funnel analytics:</strong> Weekly/monthly and page-level views across 5+ program funnels to trace metric shifts and root causes</li>
-        </ul>`
-      },
-      impact: {
-        heading: "Impact & Metrics",
-        body: `<p>Shipped advisory workflows and clearer admission specs that engineering and ops could execute against.</p>`,
-        metrics: [
-          { value: "3", label: "AI recommendation layers" },
-          { value: "7+", label: "Systems in admission flow" },
-          { value: "5+", label: "Program funnels analyzed" },
-          { value: "RAG", label: "Grounded LLM guardrails" }
-        ]
-      },
-      learnings: {
-        heading: "Key Learnings",
-        body: `<ul>
-          <li>EdTech lead gen works when the <strong>first interaction delivers insight</strong>, not when it only captures contact info</li>
-          <li>Multi-system journeys need <strong>explicit ownership per integration</strong>; otherwise metrics blur across funnel stages</li>
-          <li>LLM features in regulated domains require <strong>taxonomy + rules before scale</strong>, not prompt tweaks alone</li>
-        </ul>`
-      }
+/* Portfolio interactions. Case study data lives in cases.js */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Fires cb once when el first scrolls into view */
+function onFirstView(el, cb, threshold = 0.35) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); cb(); } }), { threshold });
+  io.observe(el);
+}
+
+/* =========================================================
+   Tally: review inbox
+   ========================================================= */
+(() => {
+  const root = $("#tally");
+  if (!root) return;
+  const LINES = [
+    { ts: "00:52", who: "Aditi", q: "Variant B, ₹100 for both sides, got 22% more invites." },
+    { ts: "01:18", who: "Dev", q: "But cost per activated user went up from ₹62 to ₹88." },
+    { ts: "01:30", who: "Aditi", pre: "Let's run it one more week. ", q: "Dev, can you pull a D7 retention cohort for referral versus organic by next Monday?" },
+    { ts: "01:44", who: "Dev", q: "Sure, by next Monday." },
+    { ts: "01:52", who: "Ishita", pre: "The onboarding copy is confusing. ", q: "I'll rewrite it and test it with five users by Thursday." },
+    { ts: "02:10", who: "Rahul", q: "We should talk about pricing at the offsite sometime." }
+  ];
+  const DRAFTS = [
+    { line: 2, id: "PAY-13", title: "Pull D7 retention cohort for referral vs organic", owner: "Dev Malhotra", due: "Mon 16 Nov", real: true,
+      checks: ["Quote found word for word at 01:30", "Due date worked out from “by next Monday”", "Owner matched to a teammate"] },
+    { line: 4, id: "PAY-14", title: "Rewrite onboarding copy and test with five users", owner: "Ishita Sen", due: "Thu 12 Nov", real: true,
+      checks: ["Quote found word for word at 01:52", "Due date worked out from “by Thursday”", "Owner matched to a teammate"] },
+    { line: 5, id: "PAY-15", title: "Discuss pricing at the offsite", owner: null, due: null, real: false,
+      checks: ["Quote found word for word at 02:10"], warn: ["Nobody committed to doing it", "No date was said"] }
+  ];
+  const tx = $("#t-tx"), card = $("#t-card"), done = $("#t-done"), tracked = $("#t-tracked"), count = $("#t-count");
+  let idx = 0, results = [], t0 = 0, busy = false, inView = false;
+
+  function renderTx() {
+    tx.innerHTML = LINES.map((l, i) => `<li data-i="${i}"><span class="ts">${l.ts}</span><span><b>${l.who}</b>${esc(l.pre || "")}<span class="q">${esc(l.q)}</span></span></li>`).join("");
+  }
+  function mark() {
+    $$("li", tx).forEach(li => li.classList.remove("src"));
+    const d = DRAFTS[idx];
+    if (d) tx.children[d.line].classList.add("src");
+  }
+  function renderCard() {
+    const d = DRAFTS[idx];
+    count.textContent = `${idx + 1} of ${DRAFTS.length}`;
+    card.className = "t-card";
+    card.innerHTML = `
+      <span class="t-id">DRAFT · ${d.id}</span>
+      <p class="t-ttl">${esc(d.title)}</p>
+      <div class="t-fields">
+        <div><span>Owner</span>${d.owner ? esc(d.owner) : '<b class="warn">No owner</b>'}</div>
+        <div><span>Due</span>${d.due ? esc(d.due) : '<b class="warn">No date</b>'}</div>
+      </div>
+      <ul class="t-checks">${d.checks.map(c => `<li>${esc(c)}</li>`).join("")}${(d.warn || []).map(c => `<li class="x">${esc(c)}</li>`).join("")}</ul>
+      <div class="t-actions">
+        <button class="d-btn" data-act="ok">Accept <kbd>A</kbd></button>
+        <button class="d-btn ghost" data-act="no">Not a task <kbd>X</kbd></button>
+      </div>`;
+    mark();
+  }
+  async function decide(ok) {
+    if (busy || idx >= DRAFTS.length) return;
+    busy = true;
+    if (!t0) t0 = performance.now();
+    const d = DRAFTS[idx];
+    results.push({ d, ok });
+    tx.children[d.line].classList.add(ok ? "ok" : "no");
+    card.classList.add(ok ? "out-ok" : "out-no");
+    if (ok) {
+      const empty = $(".t-empty", tracked);
+      if (empty) empty.remove();
+      tracked.insertAdjacentHTML("beforeend", `<li>${esc(d.title)}<span>Linear <b>${d.id}</b> · ${esc((d.owner || "").split(" ")[0])}</span></li>`);
     }
-  },
-  darwix: {
-    title: "Voice Automation & Real-Time Agent Assist",
-    meta: "Darwix AI · Product Management Intern · Feb to May 2026",
-    tabs: {
-      problem: {
-        heading: "The Problem",
-        body: `<p>BFSI contact centers handled high-volume inbound calls across leads, callbacks, and loan inquiries, but agents lacked real-time guidance, and voice automation workflows weren't standardized across use cases.</p>
-        <ul>
-          <li>Manual agent workflows caused inconsistent resolution quality</li>
-          <li>No unified KPI framework to measure GenAI product performance</li>
-          <li>No single view of GenAI health across latency, accuracy, adoption, and resolution</li>
-        </ul>`
-      },
-      approach: {
-        heading: "My Approach",
-        body: `<p>I owned PRD requirements end-to-end, mapping 5+ BFSI workflows, defining success KPIs, and aligning engineering on what to ship first.</p>
-        <ul>
-          <li><strong>Workflow mapping:</strong> Documented lead qualification, callback routing, and loan inquiry flows with trigger conditions and edge cases</li>
-          <li><strong>Agent Assist PRD:</strong> Specified LLM prompt architecture, knowledge retrieval layers, and contextual response recommendations for live calls</li>
-          <li><strong>GenAI KPI framework:</strong> Monitored 6+ KPIs: latency, intent accuracy, adoption, resolution rate, escalation rate, and usage</li>
-        </ul>`
-      },
-      impact: {
-        heading: "Impact & Metrics",
-        body: `<p>Shipped features used in production by contact center teams with measurable operational lift.</p>`,
-        metrics: [
-          { value: "50+", label: "Agents on Agent Assist" },
-          { value: "5+", label: "BFSI workflows mapped" },
-          { value: "6+", label: "GenAI KPIs tracked" },
-          { value: "Live", label: "Contact-center production use" }
-        ]
-      },
-      learnings: {
-        heading: "Key Learnings",
-        body: `<ul>
-          <li>GenAI products need <strong>separate KPIs for model quality and user adoption</strong>; optimizing one without the other creates false wins</li>
-          <li>Agent-facing AI must account for <strong>latency budgets</strong>; sub-second recommendations matter more than perfect answers</li>
-          <li>PRDs for voice products require <strong>exception paths</strong> (escalation, fallback, silence) not just happy-path flows</li>
-        </ul>`
-      }
+    await sleep(reduced ? 0 : 380);
+    idx++;
+    if (idx < DRAFTS.length) renderCard();
+    else finish();
+    busy = false;
+  }
+  function finish() {
+    $$("li", tx).forEach(li => li.classList.remove("src"));
+    card.hidden = true;
+    done.hidden = false;
+    count.textContent = "Inbox zero";
+    const kept = results.filter(r => r.ok).length;
+    const secs = Math.max(1, Math.round((performance.now() - t0) / 1000));
+    const trap = results.find(r => !r.d.real);
+    $("#t-done-big").textContent = secs < 60 ? `Reviewed in ${secs} s.` : "Inbox zero.";
+    $("#t-done-sub").textContent = `${kept} ticket${kept === 1 ? "" : "s"} tracked. ` + (trap && !trap.ok
+      ? "Good call on the pricing idea: nobody actually committed to it."
+      : "Heads up: the pricing line was only an idea. Tally flags drafts with no owner and no date so you can skip them.");
+  }
+  function reset() {
+    idx = 0; results = []; t0 = 0;
+    renderTx();
+    tracked.innerHTML = '<li class="t-empty">Nothing yet</li>';
+    done.hidden = true; card.hidden = false;
+    renderCard();
+  }
+  card.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b) decide(b.dataset.act === "ok"); });
+  $("#t-replay").addEventListener("click", reset);
+  new IntersectionObserver(es => es.forEach(e => (inView = e.isIntersecting)), { threshold: 0.4 }).observe(root);
+  document.addEventListener("keydown", e => {
+    if (!inView || e.metaKey || e.ctrlKey || e.altKey || $("#drawer").classList.contains("open")) return;
+    const k = e.key.toLowerCase();
+    if (k === "a") { e.preventDefault(); decide(true); }
+    if (k === "x") { e.preventDefault(); decide(false); }
+  });
+  if (matchMedia("(hover: none)").matches) {
+    const hint = root.closest(".proj").querySelector(".try");
+    hint.innerHTML = '<span class="try-dot"></span>Try it: tap Accept on real tasks and Not a task on the rest.';
+  }
+  reset();
+})();
+
+/* =========================================================
+   Darwix: live agent assist
+   ========================================================= */
+(() => {
+  const root = $("#assist");
+  if (!root) return;
+  const STEPS = [
+    { cust: "Hi, I applied for a personal loan last week. Where is it stuck?", intent: "loan_status", conf: "94% sure",
+      sugg: "Ask for the application ID, then confirm it's in document verification and share the timeline.", src: "Loan policy KB · Status stages",
+      ai: "Could you share your application ID? Thanks. It's in document verification, you should hear back within two working days.",
+      own: "Let me check on that, please hold." },
+    { cust: "Okay. Can I prepay it later without a penalty?", intent: "prepayment_policy", conf: "91% sure",
+      sugg: "Prepayment is allowed after 6 EMIs. Mention the foreclosure charge and offer to email the terms.", src: "Product terms · Personal loan",
+      ai: "Yes, you can prepay after six EMIs. There's a small foreclosure charge, I'll email you the exact terms.",
+      own: "I think so, but let me confirm and get back to you." },
+    { cust: "Honestly this is taking too long. I want to speak to a manager.", intent: "escalation_risk", conf: "High risk", risk: true,
+      sugg: "Acknowledge the delay, then offer a priority callback from a senior agent instead of a cold transfer.", src: "Escalation playbook",
+      ai: "I'm sorry this has taken so long. I'll book a priority callback from a senior colleague within the hour. Does that work?",
+      own: "Okay, transferring you to my manager now." }
+  ];
+  const call = $("#a-call"), sugg = $("#a-sugg"), clock = $("#a-clock");
+  const K = { shown: $("#k-shown"), used: $("#k-used"), adopt: $("#k-adopt"), esc: $("#k-esc") };
+  let s = { shown: 0, used: 0, esc: 0 }, timer = null, secs = 0, runId = 0;
+
+  const bump = el => { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); };
+  function kpis() {
+    K.shown.textContent = s.shown; K.used.textContent = s.used; K.esc.textContent = s.esc;
+    K.adopt.textContent = s.shown ? Math.round((s.used / s.shown) * 100) + "%" : "–";
+  }
+  async function type(el, text, id) {
+    if (reduced) { el.textContent = text; return; }
+    el.parentElement.classList.add("typing");
+    for (let i = 1; i <= text.length; i++) {
+      if (id !== runId) return;
+      el.textContent = text.slice(0, i);
+      call.scrollTop = call.scrollHeight;
+      await sleep(16);
     }
-  },
-  hero: {
-    title: "H.Ai Chatbot & Dealer Portfolio Visibility",
-    meta: "Hero Fincorp · Business Technology Solutions Intern · May to Aug 2025",
-    tabs: {
-      problem: {
-        heading: "The Problem",
-        body: `<p>Hero Fincorp's lending operations faced fragmented dealer data and low chatbot resolution rates; dealers couldn't get reliable portfolio visibility, and H.Ai struggled with intent coverage gaps.</p>
-        <ul>
-          <li>Inconsistent dealer codes caused downstream workflow failures</li>
-          <li>Loan disbursal status was hard to track for dealer partners</li>
-          <li>Chatbot couldn't resolve common queries without human escalation</li>
-        </ul>`
-      },
-      approach: {
-        heading: "My Approach",
-        body: `<p>I worked cross-functionally with product, design, and backend to translate business rules into shippable requirements.</p>
-        <ul>
-          <li><strong>PRD collaboration:</strong> Defined user workflows and success KPIs for dealer portfolio and loan disbursal visibility features</li>
-          <li><strong>Chatbot intent design:</strong> Mapped user intents, trigger conditions, and response flows for H.Ai to expand automated resolution</li>
-          <li><strong>Validation logic:</strong> Translated complex business rules into dealer code standardization logic, reducing data inconsistencies</li>
-          <li><strong>UI/API refinement:</strong> Partnered with designers and backend to fix edge-case failures in production</li>
-        </ul>`
-      },
-      impact: {
-        heading: "Impact & Metrics",
-        body: `<p>Improved operational reliability and chatbot coverage across dealer-facing workflows.</p>`,
-        metrics: [
-          { value: "↓", label: "Data inconsistencies" },
-          { value: "↑", label: "Intent coverage" },
-          { value: "↑", label: "Disbursal visibility" },
-          { value: "↓", label: "Production edge cases" }
-        ]
-      },
-      learnings: {
-        heading: "Key Learnings",
-        body: `<ul>
-          <li>Fintech products require <strong>validation at the data layer</strong>; fixing UI alone doesn't solve inconsistent upstream codes</li>
-          <li>Chatbot design is <strong>intent architecture</strong>, not copywriting; triggers and fallbacks matter as much as responses</li>
-          <li>Being the bridge between business and engineering means <strong>writing specs engineers can implement without guessing</strong></li>
-        </ul>`
-      }
+    el.parentElement.classList.remove("typing");
+  }
+  async function say(who, text, id, ai) {
+    const line = document.createElement("div");
+    line.className = `a-line ${who === "Customer" ? "cust" : "agent"}${ai ? " ai" : ""}`;
+    line.innerHTML = `<span>${who}${ai ? " · from suggestion" : ""}</span><p></p>`;
+    call.appendChild(line);
+    await type($("p", line), text, id);
+  }
+  function choose(step) {
+    return new Promise(res => {
+      sugg.innerHTML = `
+        <div class="a-card${step.risk ? " risk" : ""}">
+          <div class="a-top"><span class="a-intent">${step.intent}</span><span class="a-conf">${step.conf}</span></div>
+          <p class="a-text">${esc(step.sugg)}</p>
+          <p class="a-src">Source: ${esc(step.src)}</p>
+          <div class="a-btns"><button class="d-btn" data-use>Use</button><button class="d-btn ghost" data-skip>Dismiss</button></div>
+        </div>`;
+      $("[data-use]", sugg).onclick = () => res(true);
+      $("[data-skip]", sugg).onclick = () => res(false);
+    });
+  }
+  async function run() {
+    const id = ++runId;
+    s = { shown: 0, used: 0, esc: 0 }; kpis();
+    call.innerHTML = ""; secs = 0; clock.textContent = "00:00";
+    clearInterval(timer);
+    timer = setInterval(() => { secs++; clock.textContent = `${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`; }, 1000);
+    for (const step of STEPS) {
+      sugg.innerHTML = '<p class="a-wait">Listening…</p>';
+      await say("Customer", step.cust, id);
+      if (id !== runId) return;
+      await sleep(reduced ? 0 : 500);
+      s.shown++; kpis(); bump(K.shown);
+      const used = await choose(step);
+      if (id !== runId) return;
+      if (used) { s.used++; bump(K.used); }
+      if (step.risk && !used) { s.esc++; bump(K.esc); }
+      kpis(); bump(K.adopt);
+      sugg.innerHTML = `<p class="a-note">${used ? (step.risk ? "Escalation avoided." : "Sent.") : "Agent answered on their own."}</p>`;
+      await say("Agent", used ? step.ai : step.own, id, used);
+      if (id !== runId) return;
+      await sleep(reduced ? 0 : 600);
     }
-  },
-  "resume-ai": {
-    title: "AI Resume Screening & Relevance Scoring",
-    meta: "Personal Project · Nov to Dec 2025",
-    tabs: {
-      problem: {
-        heading: "The Problem",
-        body: `<p>Recruiters spend hours manually screening resumes, comparing skills against job descriptions with no structured scoring or explainability.</p>
-        <ul>
-          <li>Manual screening doesn't scale for high-volume hiring</li>
-          <li>No consistent way to explain why a candidate matched or didn't</li>
-          <li>Recruiters need actionable insights, not just a pass/fail</li>
-        </ul>`
-      },
-      approach: {
-        heading: "My Approach",
-        body: `<p>I designed an end-to-end AI workflow, from ingestion to scored, explainable output.</p>
-        <ul>
-          <li><strong>Structured extraction:</strong> Parsed resume data into normalized skill and experience fields</li>
-          <li><strong>Semantic matching:</strong> Built relevance scoring (0-100) with skill gap analysis</li>
-          <li><strong>Explainability:</strong> Every score comes with reasoning recruiters can act on</li>
-          <li><strong>Delivery:</strong> Automated Google Sheets dashboard for consistent, scalable shortlisting</li>
-        </ul>`
-      },
-      impact: {
-        heading: "Impact & Metrics",
-        body: `<p>Demonstrated product thinking applied to a real hiring pain point with a shippable MVP, not a slide deck.</p>`,
-        metrics: [
-          { value: "0-100", label: "Relevance score scale" },
-          { value: "↓", label: "Manual screening effort" },
-          { value: "✓", label: "Explainable insights" },
-          { value: "Auto", label: "Sheets dashboard" }
-        ]
-      },
-      learnings: {
-        heading: "Key Learnings",
-        body: `<ul>
-          <li>AI products for non-technical users need <strong>explainability as a first-class feature</strong></li>
-          <li>The best MVP delivers output where users already work, <strong>Sheets, not a new dashboard</strong></li>
-          <li>Scoring systems require <strong>calibration conversations</strong> with users to define what "good" looks like</li>
-        </ul>`
-      }
+    clearInterval(timer);
+    const pct = Math.round((s.used / s.shown) * 100);
+    sugg.innerHTML = `
+      <div class="a-card">
+        <p class="a-text"><b>Call wrapped. Adoption ${pct}%.</b></p>
+        <p class="a-text" style="font-size:14px;color:var(--ink-2)">I tracked adoption next to accuracy. A perfect suggestion that nobody uses is worth nothing.</p>
+        <div class="a-btns"><button class="d-btn ghost" data-replay>Replay call</button></div>
+      </div>`;
+    $("[data-replay]", sugg).onclick = run;
+  }
+  onFirstView(root, run);
+})();
+
+/* =========================================================
+   UNIVO: career advisor trace
+   ========================================================= */
+(() => {
+  const root = $("#advisor");
+  if (!root) return;
+  const P = [
+    { name: "Riya", bg: "B.Com, 2024", goal: "Data analyst",
+      out: ["Graduate ✓ · Budget under ₹2L · Prefers online", "Data analyst needs Excel, SQL, Statistics, Tableau", "4 catalogue programs match, 1 fits her budget"],
+      have: ["Excel"], gap: ["SQL", "Statistics", "Tableau"],
+      plan: [["Month 1–2", "SQL and statistics basics"], ["Month 3–4", "Tableau, two portfolio dashboards"], ["Month 5–6", "Capstone on real business data"]],
+      program: "Online MBA, Business Analytics" },
+    { name: "Arjun", bg: "B.Tech, 2 yrs in QA", goal: "Product manager",
+      out: ["Working professional ✓ · Weekend batches only", "PM needs user research, metrics, roadmapping, SQL", "3 programs match, 2 run on weekends"],
+      have: ["SQL", "Agile"], gap: ["User research", "Product metrics", "Roadmapping"],
+      plan: [["Month 1–2", "User interviews and problem framing"], ["Month 3–4", "Metrics, funnels and A/B tests"], ["Month 5–6", "Ship a PRD and roadmap for a real product"]],
+      program: "PG Certificate, Product Management (weekend)" },
+    { name: "Sana", bg: "BBA, 2025", goal: "Digital marketing",
+      out: ["Graduate ✓ · Budget under ₹1.5L", "Digital marketer needs SEO, performance ads, GA4, content", "2 programs match, both within budget"],
+      have: ["Content writing"], gap: ["SEO", "Performance ads", "GA4"],
+      plan: [["Month 1–2", "SEO and GA4 fundamentals"], ["Month 3–4", "Run a small paid campaign"], ["Month 5–6", "Portfolio of three case studies"]],
+      program: "Online MBA, Digital Marketing" },
+    { name: "Kabir", bg: "Class 12, 2026", goal: "Commercial pilot", guard: true,
+      out: ["Eligible for undergraduate programs only", "Commercial pilot needs a DGCA licence and flying hours", "0 catalogue programs match"],
+      have: [], gap: ["DGCA CPL", "Flying hours", "Class 1 medical"],
+      plan: [["Step 1", "Class 1 medical from a DGCA examiner"], ["Step 2", "Ground classes and DGCA exams"], ["Step 3", "200 flying hours at a flight school"]],
+      program: "" }
+  ];
+  const pick = $("#v-pick"), steps = $$("#v-steps li"), result = $("#v-result"), status = $("#v-status");
+  let runId = 0;
+  pick.innerHTML = P.map((p, i) => `<button class="v-chip" role="tab" aria-selected="false" data-i="${i}"><b>${p.name} · ${p.goal}</b><span>${p.bg}</span></button>`).join("");
+
+  async function run(i) {
+    const id = ++runId, p = P[i], t = performance.now();
+    $$(".v-chip", pick).forEach((c, j) => c.setAttribute("aria-selected", j === i));
+    status.textContent = "thinking…";
+    result.innerHTML = '<p class="v-placeholder">Building a roadmap…</p>';
+    steps.forEach(li => { li.className = ""; $(".v-out", li).innerHTML = ""; });
+    for (let k = 0; k < steps.length; k++) {
+      const li = steps[k];
+      li.className = "run";
+      $(".v-out", li).innerHTML = '<span class="sk"></span>';
+      await sleep(reduced ? 0 : 520);
+      if (id !== runId) return;
+      li.className = "done";
+      $(".v-out", li).textContent = p.out[k];
     }
-  },
-  photogrammetry: {
-    title: "Photogrammetry Workflow for 3D Modelling",
-    meta: "Team Project · Dec 2024 to Mar 2025",
-    tabs: {
-      problem: {
-        heading: "The Problem",
-        body: `<p>Turning 360° image datasets into explorable 3D models was manual, slow, and inconsistent, limiting campus visualization and stakeholder demos.</p>
-        <ul>
-          <li>Long turnaround from capture to usable 3D assets</li>
-          <li>Quality varied across structural and color fidelity</li>
-          <li>No repeatable pipeline the team could run without specialist bottlenecks</li>
-        </ul>`
-      },
-      approach: {
-        heading: "My Approach",
-        body: `<p>I designed an end-to-end workflow focused on exploration UX and measurable quality targets.</p>
-        <ul>
-          <li><strong>Pipeline design:</strong> End-to-end flow from 360° datasets to interactive models</li>
-          <li><strong>Automation:</strong> Reduced manual steps to cut processing time ~35%</li>
-          <li><strong>Quality bar:</strong> Campus canteen deliverable with 75% structural and 92% color accuracy targets</li>
-          <li><strong>Production readiness:</strong> Assets packaged for stakeholder review and iteration</li>
-        </ul>`
-      },
-      impact: {
-        heading: "Impact & Metrics",
-        body: `<p>Delivered production-ready 3D assets with a faster, repeatable pipeline the team could reuse.</p>`,
-        metrics: [
-          { value: "35%", label: "Faster turnaround" },
-          { value: "75%", label: "Structural accuracy" },
-          { value: "92%", label: "Color accuracy" },
-          { value: "360°", label: "Image-to-model workflow" }
-        ]
-      },
-      learnings: {
-        heading: "Key Learnings",
-        body: `<ul>
-          <li>3D products need <strong>explicit accuracy dimensions</strong>; structure and color fail for different reasons</li>
-          <li>Automation wins come from <strong>standardizing inputs</strong>, not only speeding up one processing step</li>
-          <li>Interactive demos benefit from <strong>scoped scenes</strong> (e.g., canteen) before full-campus ambition</li>
-        </ul>`
-      }
-    }
-  },
-  leonardo: {
-    title: "LeonardoAI User Retention Strategy",
-    meta: "Product Case Study · Creative AI Platform",
-    tabs: {
-      problem: {
-        heading: "The Problem",
-        body: `<p>LeonardoAI faced declining user retention in a competitive creative AI market; users tried the product but didn't form lasting habits.</p>
-        <ul>
-          <li>Unclear which user behaviors predicted long-term retention</li>
-          <li>No cohort-level view of activation and drop-off patterns</li>
-          <li>Product team needed data-backed hypotheses for retention initiatives</li>
-        </ul>`
-      },
-      approach: {
-        heading: "My Approach",
-        body: `<p>I conducted a full retention analysis using SQL, cohort analysis, and behavioral segmentation.</p>
-        <ul>
-          <li><strong>Cohort analysis:</strong> Tracked weekly activation cohorts to identify retention decay patterns</li>
-          <li><strong>Behavioral segmentation:</strong> Analyzed first-transaction type, merchant behavior, and early habit formation windows</li>
-          <li><strong>Root cause analysis:</strong> Investigated recharge failures and multi-type user retention differences</li>
-          <li><strong>Recommendations:</strong> Prioritized interventions based on highest-leverage retention drivers</li>
-        </ul>`
-      },
-      impact: {
-        heading: "Impact & Metrics",
-        body: `<p>Delivered actionable retention insights with clear hypotheses for product experiments.</p>`,
-        metrics: [
-          { value: "16+", label: "Analysis dimensions" },
-          { value: "Cohort", label: "Weekly retention tracking" },
-          { value: "7-day", label: "Habit formation window" },
-          { value: "RCA", label: "Recharge failure analysis" }
-        ]
-      },
-      learnings: {
-        heading: "Key Learnings",
-        body: `<ul>
-          <li>Retention work starts with <strong>defining the activation event</strong>; not all first actions are equal</li>
-          <li>Early behavior combos (within 7 days) are strong predictors of long-term retention</li>
-          <li>PMs should pair <strong>quantitative cohort analysis with qualitative "why" hypotheses</strong> before proposing features</li>
-        </ul>`
-      }
-    }
-  },
-  tally: {
-    title: "Tally: meeting promises, kept",
-    meta: "Personal product · Nov 2026 · Live at usetally.netlify.app",
-    link: { href: "https://usetally.netlify.app", label: "Try the live demo, no sign-up ↗" },
-    tabs: {
-      problem: {
-        heading: "The Problem",
-        body: `<p>Teams make commitments in meetings ("I'll fix the callback by Wednesday") that are never written down, have no owner, or are never followed up. AI note-takers stop at a summary, and ticket tools only start once someone types.</p>
-        <ul>
-          <li><strong>User:</strong> the PM who runs the meeting and wants owners and dates before people leave</li>
-          <li><strong>Buyer:</strong> their head of team, who wants proof the team does what it says</li>
-          <li><strong>Core risk:</strong> AI can read a meeting, but nobody trusts it to create work on their behalf</li>
-        </ul>`
-      },
-      approach: {
-        heading: "My Approach",
-        body: `<p>I designed the product around trust: AI drafts, code checks, and a person decides.</p>
-        <ul>
-          <li><strong>Review inbox:</strong> every draft shows the exact quote it came from, what code verified, and accepts with one key</li>
-          <li><strong>Deterministic dates:</strong> in testing the model got 3 of 3 spoken deadlines wrong, so the AI now only copies the words and code resolves the date</li>
-          <li><strong>Meeting as record:</strong> the transcript links every accepted ticket, decision and open question back to the line it came from</li>
-          <li><strong>Scope:</strong> shipped what we control (Jira, Linear and GitHub two-way sync, Zoom and Meet import, calendar briefs, bring-your-own AI key) and parked what depends on others (native meeting apps, Teams transcripts, billing)</li>
-        </ul>`
-      },
-      impact: {
-        heading: "Impact & Metrics",
-        body: `<p>A live product anyone can try. North star: % of promises kept on time. Input metrics: drafts accepted, owner and date set, reviewed the same day. Guardrails: "not a task" rate, quotes not found, reading time under 10 seconds.</p>`,
-        metrics: [
-          { value: "2 days", label: "Idea to live product" },
-          { value: "2 to 7 s", label: "To read a meeting" },
-          { value: "3 of 3", label: "AI date errors caught" },
-          { value: "72", label: "Checks passing in production" }
-        ]
-      },
-      learnings: {
-        heading: "Key Learnings",
-        body: `<ul>
-          <li>In AI products, <strong>trust is the feature</strong>: show the source and let people verify in a second</li>
-          <li><strong>Design from what only you do</strong>; generic dashboard layouts make a product look like everything else</li>
-          <li>Put it in front of <strong>real teams in week one</strong>. Next step: a pilot to prove follow-through goes up</li>
-        </ul>`
-      }
+    status.textContent = `done in ${((performance.now() - t) / 1000).toFixed(1)} s`;
+    result.innerHTML = `
+      <p class="v-h">${p.guard ? `A free roadmap for ${p.name}` : `${p.name}'s roadmap to ${p.goal.toLowerCase()}`}</p>
+      <div class="v-skills">${p.have.map(s => `<span class="have">${s}</span>`).join("")}${p.gap.map(s => `<span>${s}</span>`).join("")}</div>
+      <ol class="v-plan">${p.plan.map(([a, b]) => `<li><span>${a}</span>${b}</li>`).join("")}</ol>
+      ${p.guard
+        ? `<div class="v-match guard">Guardrail<b>No program recommended</b>We don't offer one for this goal, so the advisor says so instead of pushing an unrelated course.</div>`
+        : `<div class="v-match">Matched from the live catalogue<b>${p.program}</b></div>`}`;
+  }
+  pick.addEventListener("click", e => { const c = e.target.closest(".v-chip"); if (c) run(+c.dataset.i); });
+  onFirstView(root, () => run(0));
+})();
+
+/* =========================================================
+   Hero Fincorp: dealer chatbot
+   ========================================================= */
+(() => {
+  const root = $("#chatbot");
+  if (!root) return;
+  const Q = [
+    { q: "Status of loan ending 2291?", a: "Loan ••2291 was disbursed today at 11:40 to the customer's account. Want this month's statement?",
+      intent: "disbursal_status", checks: [["Loan ID found", 1], ["Belongs to DL-0417", 1]], action: "Answer from the disbursal system" },
+    { q: "How many loans did I close this month?", a: "You closed 18 loans this month, 3 more than last month. 2 are still waiting for disbursal.",
+      intent: "portfolio_summary", checks: [["Dealer code valid", 1], ["Range: this month", 1]], action: "Answer from the dealer portfolio" },
+    { q: "Status of loan ending 9X7?", a: "I couldn't find a loan ending 9X7 under your dealer code. Could you check the number? I'd rather ask than guess.",
+      intent: "disbursal_status", checks: [["Loan ID found", 0]], action: "Ask to re-check. Never guess." },
+    { q: "Change my bank account", a: "For your security, bank changes go through our ops team. I've shared this chat with them and they'll call you within 4 working hours.",
+      intent: "update_bank_details", checks: [["Sensitive change", 0]], action: "Hand off to ops with the chat attached", handoff: true }
+  ];
+  const log = $("#c-log"), chips = $("#c-chips"), rules = $$("#c-rules dd");
+  let busy = false;
+  function renderChips() {
+    chips.innerHTML = Q.map((x, i) => `<button class="c-chip" data-i="${i}">${esc(x.q)}</button>`).join("");
+  }
+  function trace(x) {
+    const vals = [
+      `<span class="mono">${x.intent}</span>`,
+      x.checks.map(([c, ok]) => `<span class="${ok ? "pass" : "fail"}">${ok ? "✓" : "✕"} ${c}</span>`).join("<br>"),
+      x.handoff ? `${x.action}<br><span class="c-handoff">fallback</span>` : x.action
+    ];
+    rules.forEach((dd, i) => { dd.innerHTML = vals[i]; dd.classList.remove("flash"); void dd.offsetWidth; dd.classList.add("flash"); });
+  }
+  async function ask(i, btn) {
+    if (busy) return;
+    busy = true;
+    btn.disabled = true;
+    const x = Q[i];
+    log.insertAdjacentHTML("beforeend", `<p class="c-msg me">${esc(x.q)}</p>`);
+    log.insertAdjacentHTML("beforeend", `<p class="c-msg bot typing" id="c-typing"><i></i><i></i><i></i></p>`);
+    log.scrollTop = log.scrollHeight;
+    await sleep(reduced ? 0 : 750);
+    $("#c-typing").remove();
+    log.insertAdjacentHTML("beforeend", `<p class="c-msg bot">${esc(x.a)}</p>`);
+    log.scrollTop = log.scrollHeight;
+    trace(x);
+    busy = false;
+    if ($$(".c-chip:not(:disabled)", chips).length === 0) {
+      chips.insertAdjacentHTML("beforeend", `<button class="c-chip" data-reset>Start over</button>`);
     }
   }
-};
+  chips.addEventListener("click", e => {
+    const b = e.target.closest(".c-chip");
+    if (!b || b.disabled) return;
+    if (b.hasAttribute("data-reset")) {
+      log.innerHTML = '<p class="c-msg bot">Hi! Ask me about your loans, disbursals or account.</p>';
+      rules.forEach(dd => (dd.textContent = "–"));
+      renderChips();
+      return;
+    }
+    ask(+b.dataset.i, b);
+  });
+  renderChips();
+})();
 
-
-/* ---------- Case study drawer ---------- */
+/* =========================================================
+   Case study drawer
+   ========================================================= */
+const drawer = $("#drawer"), drawerBody = $("#drawer-body");
 const ORDER = ["problem", "approach", "impact", "learnings"];
-const LABELS = { problem: "Problem", approach: "Approach", impact: "Impact", learnings: "What I learned" };
-const drawer = document.getElementById("drawer");
-const drawerBody = document.getElementById("drawer-body");
+const LABELS = { problem: "The problem", approach: "What I did", impact: "Impact", learnings: "What I learned" };
 let lastTrigger = null;
-
 function openCase(id, trigger) {
   const c = CASES[id];
   if (!c) return;
-  const metrics = (c.tabs.impact && c.tabs.impact.metrics) || [];
-  const numeric = metrics.filter(m => /\d/.test(m.value));
+  const metrics = ((c.tabs.impact && c.tabs.impact.metrics) || []).filter(m => /\d/.test(m.value));
   drawerBody.innerHTML = `
     <p class="cs-meta">${c.meta}</p>
     <h2 class="cs-title" id="drawer-title">${c.title}</h2>
-    ${numeric.length ? `<div class="cs-metrics">${numeric.map(m => `<div class="cs-metric"><strong>${m.value}</strong><span>${m.label}</span></div>`).join("")}</div>` : ""}
+    ${metrics.length ? `<div class="cs-metrics">${metrics.map(m => `<div class="cs-metric"><strong>${m.value}</strong><span>${m.label}</span></div>`).join("")}</div>` : ""}
     ${ORDER.filter(k => c.tabs[k]).map(k => `<section class="cs-section"><h3>${LABELS[k]}</h3>${c.tabs[k].body}</section>`).join("")}
-    ${c.link ? `<div class="cs-link"><a class="btn" href="${c.link.href}" target="_blank" rel="noopener">${c.link.label}</a></div>` : ""}`;
+    ${c.link ? `<div class="cs-link"><a class="pill pill-dark" href="${c.link.href}" target="_blank" rel="noopener">${c.link.label}</a></div>` : ""}`;
   lastTrigger = trigger || null;
   drawer.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
   document.body.classList.add("lock");
-  drawer.querySelector(".drawer-panel").scrollTop = 0;
-  drawer.querySelector(".drawer-close").focus();
+  $(".drawer-panel", drawer).scrollTop = 0;
+  $(".drawer-close", drawer).focus();
 }
 function closeCase() {
   drawer.classList.remove("open");
   drawer.setAttribute("aria-hidden", "true");
   document.body.classList.remove("lock");
+  if (location.hash.startsWith("#case-")) history.replaceState(null, "", location.pathname + location.search);
   if (lastTrigger) lastTrigger.focus();
 }
-document.querySelectorAll("[data-case]").forEach(el => el.addEventListener("click", () => openCase(el.dataset.case, el)));
-drawer.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeCase));
+$$("[data-case]").forEach(el => el.addEventListener("click", () => openCase(el.dataset.case, el)));
+$$("[data-close]", drawer).forEach(el => el.addEventListener("click", closeCase));
 document.addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("open")) closeCase(); });
-
-/* ---------- Theme ---------- */
-document.getElementById("theme-btn").addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem("theme", next);
-});
-
-/* ---------- Top bar border on scroll ---------- */
-const topbar = document.getElementById("topbar");
-const onScroll = () => topbar.classList.toggle("scrolled", window.scrollY > 8);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-/* ---------- Reveal and mock entrance ---------- */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add("in");
-    entry.target.querySelectorAll("[data-anim]").forEach(m => m.classList.add("play"));
-    io.unobserve(entry.target);
-  });
-}, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-
-/* ---------- Copy email ---------- */
-const emailBtn = document.getElementById("copy-email");
-const hint = document.getElementById("copy-hint");
-emailBtn.addEventListener("click", async () => {
-  const email = emailBtn.dataset.email;
-  try {
-    await navigator.clipboard.writeText(email);
-    hint.textContent = "Copied";
-    setTimeout(() => (hint.textContent = "Copy"), 1800);
-  } catch {
-    window.location.href = `mailto:${email}`;
-  }
-});
-
-/* ---------- Deep link: #case-<id> opens that case study ---------- */
-const fromHash = () => {
-  const m = location.hash.match(/^#case-(.+)$/);
-  if (m && CASES[m[1]]) openCase(m[1]);
-};
+const fromHash = () => { const m = location.hash.match(/^#case-(.+)$/); if (m && CASES[m[1]]) openCase(m[1]); };
 window.addEventListener("hashchange", fromHash);
 fromHash();
+
+/* =========================================================
+   Approach accordion
+   ========================================================= */
+$$(".acc-item").forEach(item => {
+  $(".acc-q", item).addEventListener("click", () => {
+    const open = !item.classList.contains("open");
+    $$(".acc-item").forEach(o => { o.classList.remove("open"); $(".acc-q", o).setAttribute("aria-expanded", "false"); });
+    if (open) { item.classList.add("open"); $(".acc-q", item).setAttribute("aria-expanded", "true"); }
+  });
+});
+
+/* =========================================================
+   Scroll effects: hero fade, word scrub, nav colour, reveals
+   ========================================================= */
+(() => {
+  const nav = $("#nav"), heroIn = $("#hero-in"), scrub = $("#scrub");
+  const lights = $$(".light, .light-2");
+  scrub.innerHTML = scrub.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" ");
+  const words = $$(".w", scrub);
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const vh = innerHeight, y = scrollY;
+    if (!reduced) {
+      const p = Math.min(1, y / (vh * 0.9));
+      heroIn.style.transform = `translateY(${p * 60}px) scale(${1 - p * 0.08})`;
+      heroIn.style.opacity = String(1 - p * 1.1);
+    }
+    const r = scrub.getBoundingClientRect();
+    const prog = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+    const lit = reduced ? words.length : Math.round(prog * words.length);
+    words.forEach((w, i) => w.classList.toggle("lit", i < lit));
+    nav.classList.toggle("on-light", lights.some(s => { const b = s.getBoundingClientRect(); return b.top <= 26 && b.bottom > 26; }));
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener("resize", frame);
+  frame();
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
+  $$(".reveal").forEach(el => io.observe(el));
+})();
+
+/* =========================================================
+   Copy email
+   ========================================================= */
+(() => {
+  const btn = $("#copy-email"), hint = $("#copy-hint");
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.email);
+      hint.textContent = "Copied";
+      setTimeout(() => (hint.textContent = "Copy"), 1800);
+    } catch {
+      location.href = `mailto:${btn.dataset.email}`;
+    }
+  });
+})();
