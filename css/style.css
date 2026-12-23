@@ -175,44 +175,6 @@ kbd, .mono { font-family: var(--mono); letter-spacing: 0; }
 .owned dd { font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.3; color: var(--ink); }
 .proj-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
 
-/* ---------- Project artifacts (beside each heading) ---------- */
-.proj-top { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px 64px; align-items: center; }
-.art { margin: 0; }
-.art figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); }
-.paper { padding: 22px 24px; border-radius: 16px; background: var(--white); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04), 0 24px 48px -28px rgba(0, 0, 0, 0.28), inset 0 0 0 1px var(--line); font-size: 13.5px; line-height: 1.4; }
-.paper-k { font: 11.5px/1.4 var(--mono); color: var(--tint); }
-.paper-t { margin-top: 4px; font-size: 19px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
-.paper-note { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line-2); font-size: 12.5px; color: var(--ink-2); }
-
-.kpi-g { margin-top: 14px; }
-.kpi-h { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-.kpi-g dl { display: grid; gap: 0; border-top: 1px solid var(--line); }
-.kpi-g dl div { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
-.kpi-g dt { font-weight: 600; color: var(--ink); }
-.kpi-g dd { color: var(--muted); }
-
-.journey { position: relative; display: grid; gap: 0; margin-top: 14px; counter-reset: j; }
-.journey::before { content: ""; position: absolute; left: 9px; top: 12px; bottom: 12px; width: 1px; background: var(--line-2); }
-.journey li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0 6px 30px; counter-increment: j; color: var(--ink-2); }
-.journey li::before { content: counter(j); position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--white); box-shadow: inset 0 0 0 1px var(--line-2); font: 600 10px/1 var(--mono); color: var(--muted); }
-.journey b { flex: none; padding: 2px 8px; border-radius: 6px; background: var(--tint-soft); color: var(--tint); font: 500 11.5px/1.5 var(--mono); }
-
-.rules { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 13px; }
-.rules th { padding: 0 8px 8px 0; text-align: left; font-size: 11.5px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line-2); }
-.rules td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
-.rules td.mono { font-family: var(--mono); font-size: 12.5px; white-space: pre; }
-.rules .ok { color: var(--ink); font-weight: 600; }
-.rules .no { color: var(--tint); font-weight: 600; }
-
-.deck { position: relative; display: block; aspect-ratio: 16 / 9; margin: 28px 28px 0 0; }
-.deck img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 10px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 24px 44px -24px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--line); transition: transform 0.6s var(--ease); }
-.deck img:nth-child(1) { transform: translate(28px, -28px) scale(0.9); }
-.deck img:nth-child(2) { transform: translate(14px, -14px) scale(0.95); }
-.deck:hover img:nth-child(1) { transform: translate(44px, -40px) scale(0.9) rotate(3deg); }
-.deck:hover img:nth-child(2) { transform: translate(22px, -20px) scale(0.95) rotate(1.5deg); }
-.deck:hover img:nth-child(3) { transform: translateY(-4px); }
-.art-deck figcaption a, .art-deck figcaption { margin-top: 18px; }
-
 /* ---------- Demo shell ---------- */
 .demo { position: relative; background: var(--white); border-radius: 18px; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04), 0 30px 60px -30px rgba(0, 0, 0, 0.25), inset 0 0 0 1px var(--line); overflow: hidden; font-size: 15px; letter-spacing: -0.005em; }
 .d-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
@@ -548,8 +510,6 @@ body.lock { overflow: hidden; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
-  .proj-top { grid-template-columns: 1fr; }
-  .art { max-width: 440px; }
   .tiles { grid-template-columns: 1fr; max-width: 560px; }
   .approach-in { grid-template-columns: 1fr; gap: 40px; }
   .approach-head { position: static; }
