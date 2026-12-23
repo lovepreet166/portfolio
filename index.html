@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261220f" />
+  <link rel="stylesheet" href="css/style.css?v=20261223b" />
 </head>
 <body>
   <header class="nav" id="nav">
@@ -106,10 +106,20 @@
 
       <!-- TALLY -->
       <article class="proj" style="--tint:#0f7b6c; --tint-soft:#e3f1ed">
-        <div class="proj-head reveal">
-          <p class="proj-co">Tally <span>Personal product · Prototype</span></p>
-          <h3>Meeting promises, kept.</h3>
-          <p class="proj-lede">People commit to things in meetings and nobody writes them down. Tally reads the transcript, drafts owned and dated tickets, and lets a person approve each one in a keystroke.</p>
+        <div class="proj-top">
+          <div class="proj-head reveal">
+            <p class="proj-co">Tally <span>Personal product · Prototype</span></p>
+            <h3>Meeting promises, kept.</h3>
+            <p class="proj-lede">People commit to things in meetings and nobody writes them down. Tally reads the transcript, drafts owned and dated tickets, and lets a person approve each one in a keystroke.</p>
+          </div>
+          <figure class="art art-deck reveal">
+            <a class="deck" href="https://drive.google.com/file/d/1eqwXsKK0WZyoaBDB6fxaBetohd-cLHV9/view" target="_blank" rel="noopener" aria-label="Open the Tally case study deck">
+              <img src="img/tally/deck-metric.jpg" alt="Deck slide: north-star metric, percent of commitments closed on time" width="1200" height="675" loading="lazy" />
+              <img src="img/tally/deck-dates.jpg" alt="Deck slide: the model misdated 3 of 3 deadlines; code resolves the date" width="1200" height="675" loading="lazy" />
+              <img src="img/tally/deck-cover.jpg" alt="Deck cover: Every I'll do it, tracked" width="1200" height="675" loading="lazy" />
+            </a>
+            <figcaption>From the case study deck · 16 slides ↗</figcaption>
+          </figure>
         </div>
         <p class="try reveal"><span class="try-dot"></span>Try it: press <kbd>A</kbd> to accept a draft or <kbd>X</kbd> if it isn't a real task.</p>
         <div class="stage reveal">
@@ -150,10 +160,41 @@
 
       <!-- DARWIX -->
       <article class="proj" style="--tint:#4f46e5; --tint-soft:#ebeafd">
-        <div class="proj-head reveal">
-          <p class="proj-co">Darwix AI <span>Product Management Intern · 2026</span></p>
-          <h3>Voice AI for calls that matter.</h3>
-          <p class="proj-lede">I worked on two voice products for contact centers: real-time agent assist that suggests the next reply on BFSI loan calls, and a voice bot for ANAROCK, a real-estate client, that qualifies property leads over the phone and books site visits.</p>
+        <div class="proj-top">
+          <div class="proj-head reveal">
+            <p class="proj-co">Darwix AI <span>Product Management Intern · 2026</span></p>
+            <h3>Voice AI for calls that matter.</h3>
+            <p class="proj-lede">I worked on two voice products for contact centers: real-time agent assist that suggests the next reply on BFSI loan calls, and a voice bot for ANAROCK, a real-estate client, that qualifies property leads over the phone and books site visits.</p>
+          </div>
+          <figure class="art reveal">
+            <div class="paper">
+              <p class="paper-k">Agent assist · KPI framework</p>
+              <p class="paper-t">How we knew it worked</p>
+              <div class="kpi-g">
+                <p class="kpi-h">Model quality</p>
+                <dl>
+                  <div><dt>Latency</dt><dd>Time from customer line to suggestion on screen</dd></div>
+                  <div><dt>Intent accuracy</dt><dd>Suggestions that matched the real intent</dd></div>
+                </dl>
+              </div>
+              <div class="kpi-g">
+                <p class="kpi-h">Adoption</p>
+                <dl>
+                  <div><dt>Adoption</dt><dd>Suggestions the agent actually used</dd></div>
+                  <div><dt>Usage</dt><dd>Agents with assist on, per shift</dd></div>
+                </dl>
+              </div>
+              <div class="kpi-g">
+                <p class="kpi-h">Outcome</p>
+                <dl>
+                  <div><dt>Resolution</dt><dd>Calls closed without a callback</dd></div>
+                  <div><dt>Escalation</dt><dd>Calls handed to a supervisor</dd></div>
+                </dl>
+              </div>
+              <p class="paper-note">Rule: never report model quality without adoption next to it.</p>
+            </div>
+            <figcaption>Recreated from my PRD. Client data left out.</figcaption>
+          </figure>
         </div>
         <div class="tabs reveal" role="tablist" id="dx-tabs">
           <button role="tab" aria-selected="true" data-pane="dx-assist"><b>Agent assist</b><span>BFSI loan calls</span></button>
@@ -229,10 +270,30 @@
 
       <!-- UNIVO -->
       <article class="proj" style="--tint:#d9480f; --tint-soft:#fdeee6">
-        <div class="proj-head reveal">
-          <p class="proj-co">UNIVO Education <span>Product Management Intern · 2026</span></p>
-          <h3>Career advice that earns the lead.</h3>
-          <p class="proj-lede">Lead gen used to mean a form. I defined an AI advisor that gives students a skill-gap analysis and roadmap first, grounded so it never recommends a program that doesn't exist.</p>
+        <div class="proj-top">
+          <div class="proj-head reveal">
+            <p class="proj-co">UNIVO Education <span>Product Management Intern · 2026</span></p>
+            <h3>Career advice that earns the lead.</h3>
+            <p class="proj-lede">Lead gen used to mean a form. I defined an AI advisor that gives students a skill-gap analysis and roadmap first, grounded so it never recommends a program that doesn't exist.</p>
+          </div>
+          <figure class="art reveal">
+            <div class="paper">
+              <p class="paper-k">Admissions · Journey map</p>
+              <p class="paper-t">One student, eight systems</p>
+              <ol class="journey">
+                <li><span>Enquiry verified</span><b>OTP</b></li>
+                <li><span>Lead created and assigned</span><b>Salesforce</b></li>
+                <li><span>Eligibility checked</span><b>Eligibility</b></li>
+                <li><span>Fee paid</span><b>Payments</b></li>
+                <li><span>EMI or loan, if needed</span><b>Financing</b></li>
+                <li><span>Refund window applied</span><b>Refunds</b></li>
+                <li><span>Student account created</span><b>Amizone</b></li>
+                <li><span>Course access granted</span><b>LMS</b></li>
+              </ol>
+              <p class="paper-note">Every handoff got one named owner, so a drop could be traced to a stage.</p>
+            </div>
+            <figcaption>Recreated from my journey spec.</figcaption>
+          </figure>
         </div>
         <p class="try reveal"><span class="try-dot"></span>Try it: pick a student. The last one shows what the guardrail does.</p>
         <div class="stage reveal">
@@ -266,10 +327,29 @@
 
       <!-- HERO FINCORP -->
       <article class="proj" style="--tint:#c81e2a; --tint-soft:#fbe9ea">
-        <div class="proj-head reveal">
-          <p class="proj-co">Hero Fincorp <span>Business Technology Solutions Intern · 2025</span></p>
-          <h3>Answers for dealers, minus the phone call.</h3>
-          <p class="proj-lede">Dealers couldn't see where their loans stood. I defined the visibility features and mapped the H.Ai chatbot's intents, triggers and fallbacks, including when it should hand off instead of guessing.</p>
+        <div class="proj-top">
+          <div class="proj-head reveal">
+            <p class="proj-co">Hero Fincorp <span>Business Technology Solutions Intern · 2025</span></p>
+            <h3>Answers for dealers, minus the phone call.</h3>
+            <p class="proj-lede">Dealers couldn't see where their loans stood. I defined the visibility features and mapped the H.Ai chatbot's intents, triggers and fallbacks, including when it should hand off instead of guessing.</p>
+          </div>
+          <figure class="art reveal">
+            <div class="paper">
+              <p class="paper-k">Validation spec · Dealer codes</p>
+              <p class="paper-t">One dealer, one code</p>
+              <table class="rules">
+                <thead><tr><th>Comes in as</th><th>Rule</th><th>Stored as</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">dl0417</td><td>Uppercase</td><td class="mono ok">DL-0417</td></tr>
+                  <tr><td class="mono">DL 0417&nbsp;</td><td>Trim, fix separator</td><td class="mono ok">DL-0417</td></tr>
+                  <tr><td class="mono">DL-417</td><td>Pad to four digits</td><td class="mono ok">DL-0417</td></tr>
+                  <tr><td class="mono">D-0417</td><td>Unknown prefix</td><td class="no">Reject, send to ops</td></tr>
+                </tbody>
+              </table>
+              <p class="paper-note">Fixed at the data layer, so the portal and H.Ai read the same dealer.</p>
+            </div>
+            <figcaption>Illustrative codes. Real dealer data left out.</figcaption>
+          </figure>
         </div>
         <p class="try reveal"><span class="try-dot"></span>Try it: ask a question and watch which rule fires.</p>
         <div class="stage reveal">
@@ -440,7 +520,7 @@
     </aside>
   </div>
 
-  <script src="js/cases.js?v=20261220f"></script>
-  <script src="js/main.js?v=20261220f"></script>
+  <script src="js/cases.js?v=20261223b"></script>
+  <script src="js/main.js?v=20261223b"></script>
 </body>
 </html>
