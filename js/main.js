@@ -357,7 +357,7 @@ const voiceBot = (() => {
   const root = $("#advisor");
   if (!root) return;
   const P = [
-    { name: "Nandini", bg: "B.Com, 2024", goal: "Data analyst",
+    { name: "Tanvi", bg: "B.Com, 2024", goal: "Data analyst",
       out: ["Graduate ✓ · Budget under ₹2L · Prefers online", "Data analyst needs Excel, SQL, Statistics, Tableau", "4 catalogue programs match, 1 fits her budget"],
       have: ["Excel"], gap: ["SQL", "Statistics", "Tableau"],
       plan: [["Month 1–2", "SQL and statistics basics"], ["Month 3–4", "Tableau, two portfolio dashboards"], ["Month 5–6", "Capstone on real business data"]],
