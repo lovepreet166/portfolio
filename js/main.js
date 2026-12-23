@@ -357,17 +357,17 @@ const voiceBot = (() => {
   const root = $("#advisor");
   if (!root) return;
   const P = [
-    { name: "Riya", bg: "B.Com, 2024", goal: "Data analyst",
+    { name: "Nandini", bg: "B.Com, 2024", goal: "Data analyst",
       out: ["Graduate ✓ · Budget under ₹2L · Prefers online", "Data analyst needs Excel, SQL, Statistics, Tableau", "4 catalogue programs match, 1 fits her budget"],
       have: ["Excel"], gap: ["SQL", "Statistics", "Tableau"],
       plan: [["Month 1–2", "SQL and statistics basics"], ["Month 3–4", "Tableau, two portfolio dashboards"], ["Month 5–6", "Capstone on real business data"]],
       program: "Online MBA, Business Analytics" },
-    { name: "Arjun", bg: "B.Tech, 2 yrs in QA", goal: "Product manager",
+    { name: "Vikram", bg: "B.Tech, 2 yrs in QA", goal: "Product manager",
       out: ["Working professional ✓ · Weekend batches only", "PM needs user research, metrics, roadmapping, SQL", "3 programs match, 2 run on weekends"],
       have: ["SQL", "Agile"], gap: ["User research", "Product metrics", "Roadmapping"],
       plan: [["Month 1–2", "User interviews and problem framing"], ["Month 3–4", "Metrics, funnels and A/B tests"], ["Month 5–6", "Ship a PRD and roadmap for a real product"]],
       program: "PG Certificate, Product Management (weekend)" },
-    { name: "Sana", bg: "BBA, 2025", goal: "Digital marketing",
+    { name: "Farah", bg: "BBA, 2025", goal: "Digital marketing",
       out: ["Graduate ✓ · Budget under ₹1.5L", "Digital marketer needs SEO, performance ads, GA4, content", "2 programs match, both within budget"],
       have: ["Content writing"], gap: ["SEO", "Performance ads", "GA4"],
       plan: [["Month 1–2", "SEO and GA4 fundamentals"], ["Month 3–4", "Run a small paid campaign"], ["Month 5–6", "Portfolio of three case studies"]],
