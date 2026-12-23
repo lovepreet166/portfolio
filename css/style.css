@@ -175,6 +175,10 @@ kbd, .mono { font-family: var(--mono); letter-spacing: 0; }
 .owned dd { font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.3; color: var(--ink); }
 .proj-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
 
+/* Supporting image beside each project heading */
+.proj-top { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px 64px; align-items: center; }
+.proj-art { display: block; width: 100%; height: auto; }
+
 /* ---------- Demo shell ---------- */
 .demo { position: relative; background: var(--white); border-radius: 18px; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04), 0 30px 60px -30px rgba(0, 0, 0, 0.25), inset 0 0 0 1px var(--line); overflow: hidden; font-size: 15px; letter-spacing: -0.005em; }
 .d-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
@@ -510,6 +514,8 @@ body.lock { overflow: hidden; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
+  .proj-top { grid-template-columns: 1fr; }
+  .proj-art { max-width: 420px; }
   .tiles { grid-template-columns: 1fr; max-width: 560px; }
   .approach-in { grid-template-columns: 1fr; gap: 40px; }
   .approach-head { position: static; }
