@@ -256,8 +256,10 @@ const voiceBot = (() => {
     log.insertAdjacentHTML("beforeend", `<div class="vb-msg ${cls}">${who ? `<span>${who}</span>` : ""}<p>${esc(text)}</p></div>`);
     log.scrollTop = log.scrollHeight;
   }
-  let audio = null;
+  let audio = null, lastClip = null;
   function speak(text, key, id) {
+    lastClip = key;
+    if (audio) audio.pause();
     return new Promise(res => {
       wave.classList.add("on");
       let finished = false;
@@ -314,6 +316,7 @@ const voiceBot = (() => {
   }
   function run() {
     const id = ++runId;
+    lastClip = null;
     if (audio) audio.pause();
     st = {}; log.innerHTML = ""; secs = 0; clock.textContent = "00:00";
     $$("#vb-fields dd").forEach(dd => { dd.textContent = "–"; dd.classList.add("none"); });
@@ -329,6 +332,11 @@ const voiceBot = (() => {
     soundBtn.setAttribute("aria-pressed", sound);
     soundBtn.textContent = sound ? "Sound on" : "Sound off";
     if (!sound && audio) audio.pause();
+    // Turning sound on mid-call: play the line on screen, so the opener isn't missed
+    if (sound && lastClip && started && (!audio || audio.paused || audio.ended)) {
+      audio = new Audio(`audio/${lastClip}.mp3`);
+      audio.play().catch(() => {});
+    }
   });
   let started = false;
   return { show() { if (!started) { started = true; run(); } }, stop() { started = false; stop(); } };
